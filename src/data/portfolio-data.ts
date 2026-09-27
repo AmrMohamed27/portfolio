@@ -847,28 +847,29 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "helaha",
-    title: "Helaha AI Math & Education Studio",
+    title: "Helaha AI Mobile & EdTech Platform",
     slug: "helaha-ai",
     subtitle:
-      "Interactive AI Math Problem Solving & Step-by-Step Educational Platform",
+      "Cross-Platform AI Educational Mobile App with Textbook RAG Engine",
     client: "Helaha EdTech",
-    role: "Full-Stack Software Engineer",
-    timeline: "2025",
-    badge: "EdTech & AI",
+    role: "Full-Stack & Mobile Engineer",
+    timeline: "2025 – 2026",
+    badge: "Mobile & EdTech AI",
     category: "ai-enterprise",
     summary:
-      "Interactive mathematical reasoning platform combining AI problem-solving, LaTeX rendering, step-by-step pedagogical explanations, and PDF result exports.",
+      "Cross-platform AI educational mobile app (React Native) published on Google Play and Apple App Store, deployed on Contabo VPS. Implements LangChain RAG over official curriculum textbooks (PDFs) to deliver automated curriculum browsing, AI summary generation, exam simulations, review assistants, and homework solvers.",
     metrics: [
-      "Interactive Step-by-Step AI Solutions",
-      "Dynamic LaTeX Formula Rendering",
-      "Exportable Solution Reports & PDF Generator",
+      "Published on Google Play & App Store",
+      "Textbook-Grounded RAG Pipeline (PDFs)",
+      "Automated Exam & Summary Generation",
     ],
     problem: [
-      "Students and educators struggled with generic AI chat outputs that failed to format complex mathematical equations accurately or provide structured pedagogical steps.",
+      "Students lacked an interactive, verified study companion aligned strictly with their official grade textbooks, leading to inaccurate answers and unstructured exam prep from generic AI tools.",
     ],
     solution: [
-      "Built dynamic mathematical formula rendering using LaTeX / KaTeX with interactive step-by-step guidance.",
-      "Constructed a clean, high-density dashboard for practice tests, homework generation, and automated PDF export.",
+      "Engineered cross-platform mobile apps in React Native and published them to Google Play and Apple App Store.",
+      "Built a robust LangChain RAG pipeline using official subject PDFs as the definitive ground truth for curriculum browsing, exam simulations, AI summaries, and homework assistance.",
+      "Containerized and deployed the full backend stack on a Contabo Linux VPS with automated health monitoring.",
     ],
     architectureDiagramAscii: `[ Student Input / Camera Upload ] ──► [ AI Math Parsing Engine ]
                                                  │
@@ -916,12 +917,15 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     techStack: [
-      "Next.js",
+      "React Native",
       "TypeScript",
-      "Tailwind CSS",
-      "Python / FastAPI",
+      "Mistral AI",
       "LaTeX / KaTeX",
       "PostgreSQL",
+      "Docker",
+      "Contabo VPS",
+      "Google Play Store",
+      "Apple App Store",
     ],
     media: {
       thumbnail: "/images/projects/screenshots/Helaha/Dashboard.png",
