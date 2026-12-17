@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath, locales } from "@/content";
 import { Sheet } from "@/components/Sheet";
 import { Schematic } from "@/components/Schematic";
+import { TitleWithArrow } from "@/components/TitleWithArrow";
 import type { Section } from "@/content/types";
 
 export const dynamicParams = false;
@@ -121,7 +122,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
       <p className="mt-14 border-t border-hair pt-4">
         <span className="cond block text-[0.8125rem] text-muted">{t.study.next}</span>
         <Link href={localePath(locale, `/work/${next.slug}`)} className="cond text-[1.375rem] font-semibold no-underline hover:text-signal">
-          <span dir="ltr">{next.note}</span> · {next.title}{"\u00a0"}<span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+          <span dir="ltr">{next.note}</span> · <TitleWithArrow title={next.title} />
         </Link>
       </p>
     </Sheet>

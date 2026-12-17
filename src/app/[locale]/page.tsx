@@ -4,6 +4,7 @@ import { getDictionary, isLocale, localePath } from "@/content";
 import { Sheet } from "@/components/Sheet";
 import { PinDiagram } from "@/components/PinDiagram";
 import { StatusLine } from "@/components/StatusLine";
+import { TitleWithArrow } from "@/components/TitleWithArrow";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -27,11 +28,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {h.cvCta}
             </a>
           </div>
+          <div className="mt-6 border-y border-ink py-1.5">
+            <StatusLine labels={t.footer.status} locale={locale} />
+          </div>
         </div>
         <PinDiagram pins={h.pins} part={t.header.part} title={h.pinsTitle} caption={h.pinsCaption} />
-      </div>
-      <div className="mt-6 border-y border-ink py-1.5">
-        <StatusLine labels={t.footer.status} locale={locale} />
       </div>
 
       <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-10">
@@ -82,8 +83,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <td className="num text-muted">{c.note}</td>
                   <td>
                     <Link href={localePath(locale, `/work/${c.slug}`)} className="cond text-[1.0625rem] font-semibold no-underline group-hover:text-signal">
-                      {c.title}{"\u00a0"}
-                      <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
+                      <TitleWithArrow title={c.title} />
                     </Link>
                   </td>
                   <td className="text-ink-2">{c.keySpec}</td>

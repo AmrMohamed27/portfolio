@@ -10,7 +10,7 @@ export function SiteHeader({ t, locale, view }: { t: Dictionary; locale: Locale;
           <span dir="ltr">{header.part}</span>
           <span className="text-signal">.</span>
         </Link>
-        <p className="cond text-end text-[0.8125rem] leading-[1.45] text-muted">
+        <p className="cond basis-full text-start text-[0.8125rem] leading-[1.45] text-muted sm:basis-auto sm:text-end">
           {header.descriptor}
           <br />
           {header.revision}
