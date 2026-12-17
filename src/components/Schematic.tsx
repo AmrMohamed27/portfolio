@@ -41,28 +41,30 @@ function Defs() {
 
 function MyQuery() {
   return (
-    <svg viewBox="0 0 720 270" className="w-full">
+    <svg viewBox="0 0 720 290" className="w-full">
       <Defs />
-      <Box x={10} y={20} w={110} title="Question" sub="typed or voice" />
-      <Box x={150} y={20} w={110} title="Language" sub="detected" />
-      <Box x={290} y={20} w={150} title="Table retrieval" sub="pgvector · BGE-M3" hot />
-      <Box x={470} y={20} w={110} title="Prompt" sub="dialect + tables" />
-      <Box x={610} y={20} w={100} title="LLM" sub="structured SQL" />
-      <Arrow d="M120 43 H148" />
-      <Arrow d="M260 43 H288" />
-      <Arrow d="M440 43 H468" />
-      <Arrow d="M580 43 H608" />
-      <Box x={560} y={130} w={150} title="Customer database" sub="23 connectors" />
-      <Box x={380} y={130} w={150} title="Auto-fix" sub="up to 3 attempts" dashed />
-      <Box x={200} y={130} w={150} title="Chart config" sub="first 10 rows" />
-      <Box x={10} y={130} w={160} title="Report" />
-      <Arrow d="M660 66 V128" label="run" lx={680} ly={100} />
-      <Arrow d="M558 153 H532" label="on error" lx={545} ly={122} />
-      <Arrow d="M455 176 V200 H635 V178" />
-      <Arrow d="M378 153 H352" />
-      <Arrow d="M198 153 H172" />
-      <Box x={290} y={210} w={150} h={40} title="App Postgres" sub="schema vectors · logs" dashed />
-      <path d="M365 210 V66" stroke="var(--red)" strokeWidth="1.25" strokeDasharray="3 3" fill="none" />
+      <Box x={290} y={6} w={150} h={40} title="App Postgres" sub="schema vectors · logs" dashed />
+      <path d="M365 46 V80" stroke="var(--red)" strokeWidth="1.25" strokeDasharray="3 3" fill="none" />
+      <g transform="translate(0 62)">
+        <Box x={10} y={18} w={110} title="Question" sub="typed or voice" />
+        <Box x={150} y={18} w={110} title="Language" sub="detected" />
+        <Box x={290} y={18} w={150} title="Table retrieval" sub="pgvector · BGE-M3" hot />
+        <Box x={470} y={18} w={110} title="Prompt" sub="dialect + tables" />
+        <Box x={610} y={18} w={100} title="LLM" sub="structured SQL" />
+        <Arrow d="M120 41 H148" />
+        <Arrow d="M260 41 H288" />
+        <Arrow d="M440 41 H468" />
+        <Arrow d="M580 41 H608" />
+        <Box x={560} y={130} w={150} title="Customer database" sub="23 connectors" />
+        <Box x={380} y={130} w={150} title="Auto-fix" sub="up to 3 attempts" dashed />
+        <Box x={200} y={130} w={150} title="Chart config" sub="first 10 rows" />
+        <Box x={10} y={130} w={160} title="Report" />
+        <Arrow d="M660 64 V128" label="run" lx={680} ly={100} />
+        <Arrow d="M558 153 H532" label="on error" lx={545} ly={122} />
+        <Arrow d="M455 176 V200 H635 V178" label="retry" lx={545} ly={214} />
+        <Arrow d="M378 153 H352" />
+        <Arrow d="M198 153 H172" />
+      </g>
     </svg>
   );
 }
@@ -106,8 +108,8 @@ function OneServer() {
       <Defs />
       <Box x={10} y={100} w={100} title="Internet" />
       <Arrow d="M110 123 H168" />
-      <rect x={170} y={14} width={540} height={222} fill="none" stroke="var(--red)" strokeWidth="2" />
-      <text x={182} y={32} fontSize="10" fill="var(--red)" fontFamily="var(--font-mono)">one VPS · about $25 / month · Docker Compose</text>
+      <rect x={170} y={14} width={540} height={222} fill="none" stroke="var(--ink)" strokeWidth="2" />
+      <text x={182} y={32} fontSize="10" fill="var(--ink-2)" fontFamily="var(--font-mono)">one VPS · about $25 / month · Docker Compose</text>
       <Box x={190} y={100} w={90} title="NGINX" sub="TLS" />
       {apps.map(([title, sub], i) => {
         const col = i % 3;

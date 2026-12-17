@@ -101,3 +101,6 @@ html { scroll-behavior: smooth; }
   .ds-stack td:nth-child(3) { grid-column: 2; }
   .ds-stack.single tr { grid-template-columns: 1fr; }
 }
+
+/* Row-header tables (case-study meta): align labels with values, one shared rule */
+.ds-table th[scope="row"] { vertical-align: top; border-bottom: 1px solid var(--hair); padding-top: 0.55rem; }

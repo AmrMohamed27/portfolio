@@ -22,7 +22,7 @@ export function PinDiagram({ pins, part, title, caption }: { pins: Pin[]; part: 
         <line className="pin-trace" x1={x2} y1={y} x2={x1} y2={y} stroke="var(--ink)" strokeWidth="1.5" style={{ animationDelay: `${120 + i * 60}ms` }} />
         <text className="pin-label" x={isLeft ? 98 : 222} y={y + 4} textAnchor={isLeft ? "end" : "start"} fontSize="11" fill="var(--ink)" fontFamily="var(--font-mono)">
           {p.label}
-          {p.note ? <tspan fill="var(--red)">*</tspan> : null}
+          {p.note ? <tspan fill="var(--muted)">*</tspan> : null}
         </text>
         <text x={isLeft ? 117 : 203} y={y - 5} textAnchor="middle" fontSize="8" fill="var(--muted)" fontFamily="var(--font-mono)">
           {p.n}
@@ -44,13 +44,14 @@ export function PinDiagram({ pins, part, title, caption }: { pins: Pin[]; part: 
         {left.map(pinGroup)}
         {right.map(pinGroup)}
       </svg>
-      <p className="num mt-2 text-center text-[0.7rem] text-muted">
+      <p className="mt-2 text-center text-[0.8125rem] text-muted">
         {caption}
         {note ? (
           <>
             {" "}
-            <span className="text-signal">*</span>
-            {note.label} {note.note}
+            <bdi>
+              <span dir="ltr">*{note.label}</span> {note.note}
+            </bdi>
           </>
         ) : null}
       </p>

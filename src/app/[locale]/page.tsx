@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale, localePath } from "@/content";
 import { Sheet } from "@/components/Sheet";
 import { PinDiagram } from "@/components/PinDiagram";
+import { StatusLine } from "@/components/StatusLine";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -29,11 +30,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
         <PinDiagram pins={h.pins} part={t.header.part} title={h.pinsTitle} caption={h.pinsCaption} />
       </div>
+      <div className="mt-6 border-y border-ink py-1.5">
+        <StatusLine labels={t.footer.status} locale={locale} />
+      </div>
 
       <div className="mt-12 grid gap-8 md:grid-cols-2 md:gap-10">
         <section aria-labelledby="features">
           <h2 id="features" className="ds-h2">{h.featuresTitle}</h2>
-          <ul className="space-y-1.5 ps-5 marker:text-signal [list-style:square]">
+          <ul className="space-y-1.5 ps-5 marker:text-ink [list-style:square]">
             {h.features.map((f) => (
               <li key={f}>{f}</li>
             ))}
@@ -78,8 +82,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <td className="num text-muted">{c.note}</td>
                   <td>
                     <Link href={localePath(locale, `/work/${c.slug}`)} className="cond text-[1.0625rem] font-semibold no-underline group-hover:text-signal">
-                      {c.title}
-                      <span aria-hidden className="ms-1.5 inline-block transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
+                      {c.title}{"\u00a0"}
+                      <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
                     </Link>
                   </td>
                   <td className="text-ink-2">{c.keySpec}</td>
@@ -89,7 +93,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <td className="num text-muted">AN-05</td>
                 <td className="cond text-[1.0625rem] font-semibold text-muted">{h.vendogramRow.name}</td>
                 <td className="text-muted">
-                  {h.vendogramRow.spec}. <span className="text-signal">{h.vendogramRow.status}</span>
+                  {h.vendogramRow.spec}. <span className="text-ink-2">{h.vendogramRow.status}</span>
                 </td>
               </tr>
             </tbody>

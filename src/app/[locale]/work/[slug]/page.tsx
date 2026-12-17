@@ -30,7 +30,7 @@ function SectionBlock({ s }: { s: Section }) {
         </div>
       )}
       {s.kind === "list" && (
-        <ul className="max-w-[var(--measure)] space-y-3 ps-5 marker:text-signal [list-style:square]">
+        <ul className="max-w-[var(--measure)] space-y-3 ps-5 marker:text-ink [list-style:square]">
           {s.items.map((i) => (
             <li key={i.text}>
               {i.title && <strong className="font-semibold">{i.title} </strong>}
@@ -72,12 +72,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
 
   return (
     <Sheet t={t} locale={locale} view="study">
-      <p className="num mt-7 text-[0.8125rem] text-muted">
+      <p className="cond mt-7 text-[0.875rem] text-muted">
         <Link href={`${localePath(locale, "/")}#applications`}>{t.study.back}</Link> / <span dir="ltr">{c.note}</span>
       </p>
       <h1 className="cond mt-2 max-w-[22ch] text-[clamp(2rem,1.2rem+3.2vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-balance">{c.title}</h1>
       <p className="mt-3 max-w-[var(--measure)] text-[1.125rem] text-ink-2">{c.oneLiner}</p>
-      {c.draft && <p className="num mt-3 inline-block border border-signal px-2 py-1 text-[0.75rem] text-signal">{c.draft}</p>}
+      {c.draft && <p className="mt-3 inline-block border border-ink px-2 py-1 text-[0.8125rem] font-medium">{c.draft}</p>}
 
       <table className="ds-table mt-7 max-w-[48rem]">
         <tbody>
@@ -111,7 +111,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
             <Schematic kind={c.diagram} />
           </div>
         </div>
-        <p className="num mt-2 text-[0.75rem] text-muted">{c.diagramCaption}</p>
+        <p className="mt-2 text-[0.875rem] text-muted">{c.diagramCaption}</p>
       </figure>
 
       {c.sections.map((s) => (
@@ -119,9 +119,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ loca
       ))}
 
       <p className="mt-14 border-t border-hair pt-4">
-        <span className="num block text-[0.75rem] text-muted">{t.study.next}</span>
+        <span className="cond block text-[0.8125rem] text-muted">{t.study.next}</span>
         <Link href={localePath(locale, `/work/${next.slug}`)} className="cond text-[1.375rem] font-semibold no-underline hover:text-signal">
-          <span dir="ltr">{next.note}</span> · {next.title} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+          <span dir="ltr">{next.note}</span> · {next.title}{"\u00a0"}<span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
         </Link>
       </p>
     </Sheet>

@@ -29,7 +29,7 @@ export function StatusLine({ labels, locale }: { labels: { deployed: string; fro
 
   return (
     <p className="num flex flex-wrap gap-x-5 gap-y-1 text-[0.75rem] text-ink-2" aria-live="polite">
-      <span className="text-muted">{labels.source}</span>
+      {status?.sha ? <span className="text-muted">{labels.source}</span> : null}
       {!status && !failed && <span className="text-muted">{labels.loading}</span>}
       {status && (
         <>

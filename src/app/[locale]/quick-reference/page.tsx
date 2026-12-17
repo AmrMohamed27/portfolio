@@ -23,7 +23,7 @@ export default async function QuickReference({ params }: { params: Promise<{ loc
         <div>
           <h1 className="cond text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] font-semibold leading-tight">{q.title}</h1>
           <p className="mt-2 text-[1.0625rem] font-medium">{q.intro}</p>
-          <ul className="mt-5 max-w-[var(--measure)] space-y-2.5 ps-5 marker:text-signal [list-style:square]">
+          <ul className="mt-5 max-w-[var(--measure)] space-y-2.5 ps-5 marker:text-ink [list-style:square]">
             {q.bullets.map((b) => (
               <li key={b}>{b}</li>
             ))}
