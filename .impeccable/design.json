@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T01:20:50+00:00",
+  "title": "Design System: AM-27 Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Datasheet Paper",
+        "canonical": "#fcfcfa",
+        "tonalRamp": [
+          "#262622",
+          "#33332f",
+          "#4a4945",
+          "#5e5d58",
+          "#8a8983",
+          "#b5b3ac",
+          "#d9d7d0",
+          "#f1f0ec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "#121212",
+        "tonalRamp": [
+          "#262622",
+          "#33332f",
+          "#4a4945",
+          "#5e5d58",
+          "#8a8983",
+          "#b5b3ac",
+          "#d9d7d0",
+          "#f1f0ec"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#33332f",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#262622",
+          "#33332f",
+          "#4a4945",
+          "#5e5d58",
+          "#8a8983",
+          "#b5b3ac",
+          "#d9d7d0",
+          "#f1f0ec"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "canonical": "#5e5d58",
+        "tonalRamp": [
+          "#262622",
+          "#33332f",
+          "#4a4945",
+          "#5e5d58",
+          "#8a8983",
+          "#b5b3ac",
+          "#d9d7d0",
+          "#f1f0ec"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d9d7d0",
+        "cssVar": "--hair",
+        "tonalRamp": [
+          "#262622",
+          "#33332f",
+          "#4a4945",
+          "#5e5d58",
+          "#8a8983",
+          "#b5b3ac",
+          "#d9d7d0",
+          "#f1f0ec"
+        ]
+      },
+      "signal-red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#c4122f",
+        "cssVar": "--red",
+        "tonalRamp": [
+          "#3d0610",
+          "#66091a",
+          "#8f0d24",
+          "#c4122f",
+          "#e0425a",
+          "#ef8394",
+          "#f7bcc5",
+          "#fce8eb"
+        ]
+      },
+      "signal-wash": {
+        "role": "primary",
+        "displayName": "Signal Wash",
+        "canonical": "rgb(196 18 47 / 0.07)",
+        "cssVar": "--red-wash",
+        "tonalRamp": [
+          "#3d0610",
+          "#66091a",
+          "#8f0d24",
+          "#c4122f",
+          "#e0425a",
+          "#ef8394",
+          "#f7bcc5",
+          "#fce8eb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "part-mark": {
+        "displayName": "Part mark",
+        "purpose": "The AM-27 mark in the header band, followed by a Signal Red period."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The homepage device description."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Case-study titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Linked rows, side-project names, button labels."
+      },
+      "section-head": {
+        "displayName": "Section head",
+        "purpose": "Every datasheet section, with a 1.5px ink rule beneath."
+      },
+      "table-head": {
+        "displayName": "Table head",
+        "purpose": "Column and row heads in spec tables."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes, features, case-study prose."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "Values, codes, dates, URLs and the live status line only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-trace",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Pin trace draw-in, the one authored motion moment."
+      },
+      {
+        "name": "duration-trace",
+        "value": "600ms",
+        "purpose": "Pin trace draw-in length; staggered 60ms per pin from a 120ms start."
+      },
+      {
+        "name": "hover-color",
+        "value": "Tailwind transition-colors (150ms)",
+        "purpose": "Button fills and title-link color on hover; the only other movement."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Traces render fully drawn; smooth scroll disabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Below: tables stack into rows, 20px gutters."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Two-column grids on homepage and quick reference."
+      }
+    ],
+    "rules": {
+      "rtl": "Logical properties throughout; Noto Kufi Arabic leads the stack; condensed wdth axis and uppercase tracking disabled under dir=rtl; diagrams and Latin codes pinned dir=ltr.",
+      "focus": "2px solid #c4122f outline, 3px offset, on every interactive element."
+    },
+    "undecided": [
+      {
+        "item": "Absolute maximum ratings content",
+        "status": "Pending Amr's confirmation of real limits; table style settled, rows not."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view; ink fill, red on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Read the case studies</a>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-btn-primary{display:inline-block;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;font-size:0.9375rem;font-variation-settings:'wdth' 78;text-decoration:none;border-radius:0;transition:background-color .15s;} .ds-btn-primary:hover{background:var(--red);} .ds-btn-primary:focus-visible{outline:2px solid var(--red);outline-offset:3px;} .ds-btn-primary:active{background:var(--red);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative action; inverts to ink on hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">CV · pdf / json / curl</a>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-btn-secondary{display:inline-block;border:1.5px solid var(--ink);color:var(--ink);background:var(--paper);padding:10px 16px;font-weight:600;font-size:0.9375rem;font-variation-settings:'wdth' 78;text-decoration:none;border-radius:0;transition:background-color .15s,color .15s;} .ds-btn-secondary:hover,.ds-btn-secondary:active{background:var(--ink);color:var(--paper);} .ds-btn-secondary:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "refersTo": "section-heading",
+      "description": "Part mark, descriptor and revision over a 3px rule, then the one-line nav.",
+      "html": "<header class=\"ds-band\"><div class=\"ds-band-top\"><a class=\"ds-mark\" href=\"#\">AM-27<span class=\"ds-dot\">.</span></a><p class=\"ds-desc\">Full-stack engineer · products and infrastructure<br>Datasheet · Rev 2026-12 · Alexandria, Egypt</p></div><nav class=\"ds-nav\"><a href=\"#\">Work</a><span class=\"ds-nav-end\"><a href=\"#\">Quick reference</a><a href=\"#\">العربية</a></span></nav></header>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-band-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:8px;} .ds-mark{font-size:2.5rem;font-weight:700;line-height:1;letter-spacing:-0.01em;font-variation-settings:'wdth' 70;color:var(--ink);text-decoration:none;} .ds-dot{color:var(--red);} .ds-desc{margin:0;font-size:0.8125rem;line-height:1.45;color:var(--muted);text-align:end;font-variation-settings:'wdth' 78;} .ds-nav{display:flex;gap:20px;border-bottom:1px solid var(--ink);padding:8px 0;font-size:0.875rem;font-weight:500;font-variation-settings:'wdth' 78;} .ds-nav-end{margin-inline-start:auto;display:flex;gap:20px;} .ds-nav a{color:var(--ink);text-decoration:none;} .ds-nav a:hover{text-decoration:underline;} .ds-nav a:focus-visible,.ds-mark:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "custom",
+      "refersTo": "spec-table-head",
+      "description": "Section head plus hairline table with mono values; stacks into rows below 640px.",
+      "html": "<section><h2 class=\"ds-h2\">Absolute maximum ratings</h2><table class=\"ds-table\"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Professional experience</td><td class=\"ds-num\">2.5 yr</td></tr><tr><td>SaaS products, development led</td><td class=\"ds-num\">2</td></tr></tbody></table></section>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-h2{font-variation-settings:'wdth' 80;font-weight:700;font-size:0.8125rem;letter-spacing:0.07em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:0.3rem;margin:0 0 0.75rem;} .ds-table{width:100%;border-collapse:collapse;font-size:0.9375rem;} .ds-table th{text-align:start;font-weight:600;font-size:0.75rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);font-variation-settings:'wdth' 80;border-bottom:1px solid var(--ink);padding:0.35rem 0.5rem 0.35rem 0;} .ds-table td{border-bottom:1px solid var(--hair);padding:0.45rem 0.5rem 0.45rem 0;vertical-align:top;} .ds-table tr:hover td:first-child{color:var(--ink);} .ds-num{font-family:'Red Hat Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;}"
+    },
+    {
+      "name": "Application Row Link",
+      "kind": "custom",
+      "refersTo": "button-secondary",
+      "description": "Linked case-study title in a table row; turns red on hover, arrow nudges.",
+      "html": "<a class=\"ds-row-link\" href=\"#\"><span class=\"ds-code\">AN-01</span> MyQuery: text to SQL <span class=\"ds-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-row-link{font-size:1.0625rem;font-weight:600;font-variation-settings:'wdth' 78;color:var(--ink);text-decoration:none;transition:color .15s;} .ds-code{font-family:'Red Hat Mono',ui-monospace,monospace;font-weight:400;font-size:0.875rem;color:var(--muted);margin-inline-end:12px;} .ds-arrow{display:inline-block;margin-inline-start:6px;transition:transform .15s;} .ds-row-link:hover,.ds-row-link:active{color:var(--red);} .ds-row-link:hover .ds-arrow{transform:translateX(2px);} .ds-row-link:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    },
+    {
+      "name": "Pin",
+      "kind": "custom",
+      "refersTo": "schematic-node",
+      "description": "One linked pin of the pin configuration diagram; trace draws once, lights red on hover/focus.",
+      "html": "<svg viewBox=\"0 0 200 40\" width=\"200\" height=\"40\"><rect x=\"130\" y=\"2\" width=\"60\" height=\"36\" fill=\"none\" stroke=\"#121212\" stroke-width=\"1.5\"/><a class=\"ds-pin\" href=\"#\"><rect x=\"0\" y=\"6\" width=\"130\" height=\"28\" fill=\"transparent\"/><line class=\"ds-trace\" x1=\"130\" y1=\"20\" x2=\"104\" y2=\"20\" stroke=\"#121212\" stroke-width=\"1.5\"/><text class=\"ds-pin-label\" x=\"98\" y=\"24\" text-anchor=\"end\" font-size=\"11\" fill=\"#121212\" font-family=\"Red Hat Mono, monospace\">CV.PDF</text><text x=\"117\" y=\"15\" text-anchor=\"middle\" font-size=\"8\" fill=\"#5e5d58\" font-family=\"Red Hat Mono, monospace\">1</text></a></svg>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-trace{stroke-dasharray:26;stroke-dashoffset:26;animation:ds-trace 600ms cubic-bezier(0.16,1,0.3,1) 120ms forwards;} @keyframes ds-trace{to{stroke-dashoffset:0;}} .ds-pin:hover .ds-trace,.ds-pin:focus-visible .ds-trace,.ds-pin:active .ds-trace{stroke:var(--red);stroke-width:2.5;} .ds-pin:hover .ds-pin-label,.ds-pin:focus-visible .ds-pin-label{fill:var(--red);} .ds-pin:focus-visible{outline:none;} .ds-pin:focus-visible .ds-pin-label{text-decoration:underline;} @media (prefers-reduced-motion: reduce){.ds-trace{animation:none;stroke-dashoffset:0;}}"
+    },
+    {
+      "name": "Schematic Nodes",
+      "kind": "custom",
+      "refersTo": "schematic-node-hot",
+      "description": "Typical-application block diagram nodes: plain, dashed (optional), and the single hot node.",
+      "html": "<svg viewBox=\"0 0 400 60\" width=\"400\" height=\"60\"><rect x=\"4\" y=\"7\" width=\"110\" height=\"46\" fill=\"#fcfcfa\" stroke=\"#121212\" stroke-width=\"1.25\"/><text x=\"59\" y=\"27\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#121212\" font-family=\"Archivo, sans-serif\">Question</text><text x=\"59\" y=\"42\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#5e5d58\" font-family=\"Red Hat Mono, monospace\">typed or voice</text><rect x=\"140\" y=\"7\" width=\"130\" height=\"46\" fill=\"rgb(196 18 47 / 0.07)\" stroke=\"#c4122f\" stroke-width=\"2\"/><text x=\"205\" y=\"27\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#c4122f\" font-family=\"Archivo, sans-serif\">Table retrieval</text><text x=\"205\" y=\"42\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#5e5d58\" font-family=\"Red Hat Mono, monospace\">pgvector · BGE-M3</text><rect x=\"296\" y=\"7\" width=\"100\" height=\"46\" fill=\"#fcfcfa\" stroke=\"#121212\" stroke-width=\"1.25\" stroke-dasharray=\"4 3\"/><text x=\"346\" y=\"27\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#121212\" font-family=\"Archivo, sans-serif\">Auto-fix</text><text x=\"346\" y=\"42\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#5e5d58\" font-family=\"Red Hat Mono, monospace\">optional</text></svg>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} svg{display:block;max-width:100%;} svg text{font-variation-settings:'wdth' 82;}"
+    },
+    {
+      "name": "Status Line",
+      "kind": "custom",
+      "refersTo": "spec-table-head",
+      "description": "Live mono deploy line between rules: relative deploy time, sha, region.",
+      "html": "<p class=\"ds-status\"><span>deployed <b>3 hours ago</b> from <a href=\"#\">a1b2c3d</a></span><span>served by <b>fra1</b></span></p>",
+      "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-status{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:6px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:'Red Hat Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:0.75rem;color:var(--ink-2);} .ds-status b,.ds-status a{font-weight:500;color:var(--ink);} .ds-status a:hover{color:var(--red);} .ds-status a:focus-visible{outline:2px solid var(--red);outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Component Datasheet",
+    "overview": "The site is printed as an engineering datasheet for a part called AM-27. A reviewer reads the part number, the one-line description and the revision, scans Features and the Absolute maximum ratings, follows a pin or a row of the Applications table, and leaves with a spec they can trust. Every surface borrows the datasheet's furniture: a header band closed by a heavy rule, section heads with a full-width rule under them, hairline spec tables, a pin configuration diagram, \"typical application\" block schematics, and a footer that reports the build actually serving the page.\n\nThe world is light paper and black ink, with one signal red that means \"this is the thing\": the mark, the thing under your pointer or focus, the one node in a schematic that the case study is about. Titles, table heads and navigation speak in a condensed grotesque; prose keeps a regular width so it stays readable; a monospace appears only where a datasheet would print a value. Corners are square, surfaces are flat, and structure comes from rules, not boxes with shadows.\n\nThe site rejects the dark terminal, cyan-on-black, fake-telemetry developer portfolio, the hero-plus-card-grid template, skill-percentage bars and modals.",
+    "keyCharacteristics": [
+      "Light paper, black ink, one reserved signal red.",
+      "Rules carry the structure: 3px under the header and over the footer, 1.5px under section heads, 1px hairlines between rows.",
+      "Condensed width axis for titles, heads and nav; regular width for prose; mono for values only.",
+      "Square corners and no shadows anywhere.",
+      "Every diagram element that looks like a link is a link."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Red is reserved for the AM-27 mark, hover/focus/selected states, and the single hot node per schematic. If a second red element appears at rest on a screen, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Inks Rule",
+        "body": "Hierarchy comes from Print Ink versus Secondary Ink versus Muted Grey and from rule weight, never from added hues or tinted panels.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Value Rule",
+        "body": "Monospace is only for values, codes, dates and the live status line. Never set a prose label, heading, nav item or button in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Widths Rule",
+        "body": "Condensed is for things you scan (titles, heads, nav, buttons); regular width is for things you read. Condensed is disabled under `dir=\"rtl\"`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stacked Rows Rule",
+        "body": "Below 640px, multi-column tables (`ds-stack`) do not scroll sideways: the head is visually hidden and each row becomes a two-column grid (a 4rem code column, then content), or one column for single-detail tables. Schematics are the one exception and scroll inside their figure at a 40rem minimum width.",
+        "section": "layout"
+      },
+      {
+        "name": "The Logical Sides Rule",
+        "body": "Layout uses logical properties (`ps-`, `ms-auto`, `text-start`, `padding-inline`) so the sheet mirrors under RTL. Diagrams and Latin codes are pinned `dir=\"ltr\"`; directional arrows flip with `rtl:-scale-x-100`.",
+        "section": "layout"
+      },
+      {
+        "name": "The Ruled Paper Rule",
+        "body": "If an element needs separating, give it a rule, not a shadow or a tinted card.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "The site has one authored motion moment: pin traces draw once on load, and hovering or focusing a pin lights its trace red. Everything else is a plain color transition on hover. Under `prefers-reduced-motion: reduce`, traces render fully drawn and smooth scrolling is off.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** reserve Signal Red (#c4122f) for the AM-27 mark, hover/focus/selected states, and one hot node per schematic.",
+      "**Do** set values, codes, dates and the status line in Red Hat Mono with tabular numerals, and everything else in Archivo.",
+      "**Do** use the condensed width axis (`wdth` 78 to 80) for titles, section heads, table heads, nav and buttons, and regular width (`wdth` 100) for prose.",
+      "**Do** separate content with rules: 3px ink for the sheet's top and bottom, 1.5px under section heads, 1px hairline (#d9d7d0) between rows.",
+      "**Do** stack multi-column tables into rows below 640px.",
+      "**Do** write layout with logical properties and switch off the condensed axis and uppercase tracking for Arabic.",
+      "**Do** make every pin, row title and diagram link a real link with a visible red focus state.",
+      "**Do** honor `prefers-reduced-motion` by showing the end state with no animation."
+    ],
+    "donts": [
+      "**Don't** use a dark theme, cyan-on-black, terminal chrome or fake telemetry.",
+      "**Don't** build hero-plus-card grids, skill-percentage bars or modals.",
+      "**Don't** add shadows, rounded corners or tinted panels.",
+      "**Don't** set prose labels, headings or buttons in mono.",
+      "**Don't** put red on more than one schematic node, or use red decoratively at rest.",
+      "**Don't** let tables scroll sideways on phones.",
+      "**Don't** add a second motion moment; hover color changes are the only other movement.",
+      "**Don't** print an invented number in a ratings or spec table; illustrative values are labelled."
+    ]
+  }
+}

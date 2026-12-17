@@ -44,7 +44,7 @@ function MyQuery() {
     <svg viewBox="0 0 720 290" className="w-full">
       <Defs />
       <Box x={290} y={6} w={150} h={40} title="App Postgres" sub="schema vectors · logs" dashed />
-      <path d="M365 46 V80" stroke="var(--red)" strokeWidth="1.25" strokeDasharray="3 3" fill="none" />
+      <path d="M365 46 V80" stroke="var(--ink)" strokeWidth="1.25" strokeDasharray="3 3" fill="none" />
       <g transform="translate(0 62)">
         <Box x={10} y={18} w={110} title="Question" sub="typed or voice" />
         <Box x={150} y={18} w={110} title="Language" sub="detected" />
