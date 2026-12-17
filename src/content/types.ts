@@ -34,7 +34,7 @@ export type Dictionary = {
     part: string;
     descriptor: string;
     revision: string;
-    nav: { work: string; quick: string; full: string; langSwitch: string; langHref: string };
+    nav: { work: string; log: string; arch: string; quick: string; full: string; langSwitch: string; langHref: string };
   };
   home: {
     headline: string;
@@ -72,6 +72,28 @@ export type Dictionary = {
     stackLabel: string;
     figureLabel: string;
     next: string;
+  };
+  log: {
+    title: string;
+    intro: string;
+    deploysTitle: string;
+    commitsTitle: string;
+    columns: { when: string; env: string; commit: string; state: string; message: string };
+    live: string;
+    unavailable: string;
+    source: string;
+  };
+  arch: {
+    title: string;
+    intro: string;
+    figureTitle: string;
+    figureCaption: string;
+    routesTitle: string;
+    routeColumns: { path: string; kind: string; rendering: string };
+    kinds: { page: string; handler: string; static: string; dynamic: string };
+    depsTitle: string;
+    rewritesTitle: string;
+    generated: string;
   };
   footer: {
     contactTitle: string;

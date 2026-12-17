@@ -20,6 +20,12 @@ export function SiteHeader({ t, locale, view }: { t: Dictionary; locale: Locale;
         <Link href={`${localePath(locale, "/")}#applications`} className="no-underline hover:underline">
           {header.nav.work}
         </Link>
+        <Link href={localePath(locale, "/log")} className="no-underline hover:underline">
+          {header.nav.log}
+        </Link>
+        <Link href={localePath(locale, "/architecture")} className="no-underline hover:underline">
+          {header.nav.arch}
+        </Link>
         <span className="ms-auto flex flex-wrap items-center gap-x-5">
           {view === "quick" ? (
             <Link href={localePath(locale, "/")} className="no-underline hover:underline">
