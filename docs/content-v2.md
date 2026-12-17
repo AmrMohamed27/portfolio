@@ -55,8 +55,8 @@ TypeScript and Python across the stack. I've run a whole company's products, ema
 
 1. **MyQuery.AI.** Natural-language analytics I owned end to end. Token cost down about 80%.
 2. **Offline AI for a government client.** The same product, with its models, running with no internet connection.
-3. **One server, whole company.** Every APEX product plus self-hosted email, files, chat and meetings on a $25/month VPS, replacing Microsoft 365.
-4. **Westminster.** A bilingual store with real payments, rebuilt from WordPress in about a week.
+3. **One server, whole company.** Until early 2026, every APEX product plus self-hosted email, files, chat and meetings on a $25/month VPS, replacing Microsoft 365.
+4. **Westminster.** A bilingual site with online orders and payments, rebuilt from WordPress in about two weeks.
 5. *Coming after 20 Dec:* **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. (Card shows a short "write-up after launch" note until then.)
 
 ---
@@ -72,15 +72,15 @@ TypeScript and Python across the stack. I've run a whole company's products, ema
 MyQuery turns a question like "revenue by region last quarter" into SQL, runs it against the customer's own database, and builds a report. When I started on it, a report took about 35 seconds, and every prompt carried the customer's entire database schema. Slow for the user, expensive for us.
 
 ### Constraints
-- Customers bring their own databases: PostgreSQL, ClickHouse, Snowflake, MongoDB, IBM Db2, Informix, Oracle and more than a dozen others.
+- Customers bring their own databases: 23 kinds, including legacy ones like IBM Db2 and Informix.
 - About 200 active users, so changes had to ship without breaking existing reports.
 - No fixed target: the brief was "as fast and as cheap as possible".
 
 ### What I did
-- **Streamed the work.** Execution progress goes to the browser over server-sent events, so the user watches the query being planned, run and charted instead of staring at a spinner. This changed how fast it felt, not the total time.
-- **Cached schema lookups and kept every answer.** Introspecting a customer database is slow, so schema lookups are cached. Generated SQL and results are saved, so a repeated question doesn't pay for the model or the query again.
-- **Sent only the schema that matters.** Instead of the full schema dump, the system introspects the database and puts only the tables relevant to the question into the prompt. That is where most of the about 80% token saving came from.
-- **Built the connectors.** Schema introspection and query execution for 20+ database engines behind one interface.
+- **Streamed the model's output** (Vercel AI SDK) so users saw the answer forming instead of a spinner. It changed how fast it felt, not the total time, and we later simplified back to one non-streaming route once responses got fast enough.
+- **Kept the schema and the history.** Each customer's schema is introspected once and stored; prompts are cached in Redis; every generated query is stored (encrypted) with its run time and row count, and every model call logs its latency and tokens, which is how the savings were measured.
+- **Sent only the tables that matter.** Every table's schema is embedded (BGE-M3, stored in pgvector). For each question, the system retrieves the 3 to 30 most relevant tables and puts only those in the prompt. That is where the about 80% token saving came from.
+- **Built the connectors.** Schema introspection and query execution for 23 databases and data sources behind one interface, from PostgreSQL and Oracle to BigQuery, Salesforce and Google Sheets. Credentials are encrypted with AES-256-GCM.
 
 ### Result
 - About 80% fewer tokens per query, which is what made the product affordable to run.
@@ -101,9 +101,9 @@ MyQuery turns a question like "revenue by region last quarter" into SQL, runs it
 The client's network has no route to the internet. Every hosted model API, license server and update channel the cloud product relies on was unavailable.
 
 ### What I did
-- Packaged the whole product into containers that install on the client's own servers.
+- Packaged the product and two helper services into Docker images saved to one bundle, with install, update and uninstall scripts for Linux, macOS and Windows Server.
 - Replaced hosted AI with local models: GPT-OSS 120B as the LLM, BGE-M3 for embeddings, Whisper for speech-to-text.
-- Built offline license validation with RSA signatures, so the license can be checked without phoning home.
+- Built offline licensing: an RSA-2048-signed license bound to the machine's hardware fingerprint (3 of 5 identifiers must match), issued by an offline CLI, so it can be checked without phoning home.
 - Delivered by USB. Every feature of the cloud product made it into the offline edition.
 
 ### Result
@@ -117,10 +117,10 @@ No client name, screenshots or architecture details beyond the above. Amr review
 ## Case study 3: One server, whole company
 
 **URL:** `/work/one-server`
-**One-liner:** At APEX, every product and every internal tool ran on a single $25-a-month server. That included the company's email, files, chat and video meetings, which replaced its Microsoft 365 subscriptions.
+**One-liner:** At APEX, until we moved the products to Cloud Run in March 2026, every product and every internal tool ran on a single $25-a-month server. That included the company's email, files, chat and video meetings, which replaced its Microsoft 365 subscriptions.
 
 ### What ran there
-- The company's SaaS products and their databases, in Docker.
+- The company's SaaS products and their databases, in Docker, with blue/green deploys so releases didn't take the site down.
 - Nextcloud for files, with Talk for chat and video meetings.
 - mailcow for company email.
 - [NEED: reverse proxy, backups, monitoring; how many people used it; monthly cost saved]
@@ -131,7 +131,7 @@ It's the opposite design from Vendogram's replicated cluster: one box, simple, c
 ## Case study 4: Westminster
 
 **URL:** `/work/westminster`
-**One-liner:** A Jordanian training company's WordPress site, rebuilt as a bilingual store with real payments in about a week.
+**One-liner:** A Jordanian legal-training firm's WordPress site, rebuilt in about two weeks as a bilingual site that sells courses and books online. Live at [westminsterltd.com](https://westminsterltd.com).
 
 **Role:** Full-stack engineer (part-time), Launchly Studio, Nov to Dec 2026.
 
@@ -147,20 +147,20 @@ The client sells courses, books and exam-prep programmes across Jordan and the G
 - Admin dashboard, order event log, Turnstile and rate limits on forms.
 
 ### Result
-About 260 commits in roughly a week; delivered to the client. [NEED: live URL, if it's public and you're allowed to link it]
+Live at westminsterltd.com, about two weeks from first commit.
 
 ---
 
 ## Timeline (short)
 
 - **2026 to now: Technical lead, Studio, Vendogram AI Academy** (Montreal, remote). Built the self-hosted platform and own an AI course-generation product. Write-up after the 20 Dec launch.
-- **2026: Full-stack engineer (part-time), Launchly Studio.** Two WordPress-to-Next.js migrations, one of them a bilingual store.
-- **2025 to 2026: Software engineer, APEX Experts.** MyQuery.AI, its offline government edition, Egyptian Tax Authority e-invoicing, Stripe billing.
+- **2026: Full-stack engineer (part-time), Launchly Studio.** Two WordPress-to-Next.js migrations: westminsterltd.com and rooted-bysarah.com.
+- **2025 to 2026: Software engineer, APEX Experts.** MyQuery.AI, its offline government edition, the company's servers, Egyptian Tax Authority e-invoicing, Stripe billing.
 - **2025: Full-stack engineer (contract), Y-Verify.** Field-audit app for about 500 operators.
 - **2024 to 2025: Freelance.** Crypto tracker, trilingual corporate site, Shopify store.
 - **2024: B.Sc. Electrical Engineering, Alexandria University.**
 
-Side projects (small row): **Helaha**, AI study app on Google Play and the App Store. **Trseah**, Saudi tender proposal platform built in about 14 days.
+Side projects (small row): **Rewaa** ([rewaaedu.com](https://rewaaedu.com)), bilingual learning platform; I built the web app and half the API. **Trseah**, Saudi tender proposal platform built in about 14 days. **Rooted** ([rooted-bysarah.com](https://rooted-bysarah.com)). [ASK: Helaha, what was your part?]
 
 ---
 
