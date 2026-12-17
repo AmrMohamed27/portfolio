@@ -30,7 +30,7 @@ Alternatives:
 Rationale: the one thing that separates Amr from most full-stack candidates at his level is that he owns the infrastructure too (k3s, HA Postgres, air-gapped deploys). The headline says that in eight plain words, and the status footer proves it on the same screen.
 
 ### Subhead
-TypeScript and Python across the stack. Lately: an LLM analytics product that went from 35-second to 8-second reports, an offline AI deployment for a government client, and a self-hosted platform for an AI startup in Montreal.
+TypeScript and Python across the stack. I've run a whole company's products, email and meetings on one $25 server, shipped an AI product to a government network with no internet, and built a replicated self-hosted platform for an AI startup in Montreal.
 
 ### CTAs
 - Primary: **Read the case studies** → `#work`
@@ -44,8 +44,8 @@ TypeScript and Python across the stack. Lately: an LLM analytics product that we
 **Amr Mohamed**, full-stack engineer, Alexandria (remote, UTC+2).
 - About 2.5 years shipping production systems; currently technical lead at Vendogram (Montreal, remote).
 - TypeScript, React/Next.js, Node/NestJS, Python/FastAPI, PostgreSQL, Kubernetes (k3s).
-- Cut LLM analytics report time from about 35s to 8s and token cost by about 80% (MyQuery.AI, about 200 active users).
-- Shipped an air-gapped AI deployment to a UAE government client.
+- Owned MyQuery.AI (natural-language analytics, about 200 active users); cut its LLM token cost by about 80%.
+- Shipped an air-gapped AI deployment to a UAE government client; ran a company's products and internal systems on a single Docker VPS.
 - Arabic (native), English (fluent). Open to senior full-stack, backend and AI product roles; remote or Alexandria; relocation with sponsorship.
 - [Download CV] [Email]
 
@@ -53,19 +53,20 @@ TypeScript and Python across the stack. Lately: an LLM analytics product that we
 
 ## Selected work (homepage cards)
 
-1. **MyQuery.AI.** Natural-language analytics. Reports from about 35s to 8s, token cost down about 80%.
+1. **MyQuery.AI.** Natural-language analytics I owned end to end. Token cost down about 80%.
 2. **Offline AI for a government client.** The same product, with its models, running with no internet connection.
-3. **Westminster.** A bilingual store with real payments, rebuilt from WordPress in about a week.
-4. *Coming after 20 Dec:* **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. (Card shows a short "write-up after launch" note until then.)
+3. **One server, whole company.** Every APEX product plus self-hosted email, files, chat and meetings on a $25/month VPS, replacing Microsoft 365.
+4. **Westminster.** A bilingual store with real payments, rebuilt from WordPress in about a week.
+5. *Coming after 20 Dec:* **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. (Card shows a short "write-up after launch" note until then.)
 
 ---
 
 ## Case study 1: MyQuery.AI
 
 **URL:** `/work/myquery`
-**One-liner:** Ask a database a question in plain English and get a report. I made it about 4x faster and about 5x cheaper to run.
+**One-liner:** Ask a database a question in plain English and get a report. I made it about 5x cheaper to run, and faster.
 
-**Role:** Software engineer at APEX Experts, May 2025 to Sep 2026. [NEED: which parts were yours alone vs. shared with the team]
+**Role:** Software engineer at APEX Experts, May 2025 to Sep 2026. I owned the product: parts colleagues started, I ended up maintaining or rewriting.
 
 ### The problem
 MyQuery turns a question like "revenue by region last quarter" into SQL, runs it against the customer's own database, and builds a report. When I started on it, a report took about 35 seconds, and every prompt carried the customer's entire database schema. Slow for the user, expensive for us.
@@ -73,18 +74,17 @@ MyQuery turns a question like "revenue by region last quarter" into SQL, runs it
 ### Constraints
 - Customers bring their own databases: PostgreSQL, ClickHouse, Snowflake, MongoDB, IBM Db2, Informix, Oracle and more than a dozen others.
 - About 200 active users, so changes had to ship without breaking existing reports.
-- [NEED: any latency or budget target you were given]
+- No fixed target: the brief was "as fast and as cheap as possible".
 
 ### What I did
-- **Streamed the work.** Execution progress goes to the browser over server-sent events, so the user sees the query being planned, run and charted instead of a spinner. [NEED: did streaming change measured time, perceived time, or both?]
-- **Cached repeated work.** [NEED: what was cached (generated SQL, results, schema lookups) and how it was invalidated]
+- **Streamed the work.** Execution progress goes to the browser over server-sent events, so the user watches the query being planned, run and charted instead of staring at a spinner. This changed how fast it felt, not the total time.
+- **Cached schema lookups and kept every answer.** Introspecting a customer database is slow, so schema lookups are cached. Generated SQL and results are saved, so a repeated question doesn't pay for the model or the query again.
 - **Sent only the schema that matters.** Instead of the full schema dump, the system introspects the database and puts only the tables relevant to the question into the prompt. That is where most of the about 80% token saving came from.
 - **Built the connectors.** Schema introspection and query execution for 20+ database engines behind one interface.
 
 ### Result
-- Report time from about 35s to about 8s (about 77% faster).
-- About 80% fewer tokens per query.
-- [NEED: how these were measured: median? on which reports? before/after dates]
+- About 80% fewer tokens per query, which is what made the product affordable to run.
+- Full report runs from about 35s to about 8s, measured end to end in early 2025. That 8s includes running the generated SQL on the customer's own database, not just the model call.
 
 ### Interactive
 - **Ask my work** panel: type a question about Amr's projects, see the generated SQL and the result. Starter questions are pre-computed; live questions go to a free-tier model with a read-only database.
@@ -102,19 +102,33 @@ The client's network has no route to the internet. Every hosted model API, licen
 
 ### What I did
 - Packaged the whole product into containers that install on the client's own servers.
-- Replaced hosted AI with local models: an LLM, BGE-M3 for embeddings, Whisper for speech-to-text.
+- Replaced hosted AI with local models: GPT-OSS 120B as the LLM, BGE-M3 for embeddings, Whisper for speech-to-text.
 - Built offline license validation with RSA signatures, so the license can be checked without phoning home.
-- [NEED: how installs and updates are delivered (USB, offline registry?), hardware the client runs it on, anything you had to cut from the cloud version]
+- Delivered by USB. Every feature of the cloud product made it into the offline edition.
 
 ### Result
-Deployed to the client. [NEED: anything you can say about it in use, within your NDA]
+Deployed to the client.
 
 ### Note
-No client name, screenshots or architecture details beyond the above. [NEED: confirm this level of detail is okay to publish]
+No client name, screenshots or architecture details beyond the above. Amr reviews this page against his NDA before publishing.
 
 ---
 
-## Case study 3: Westminster
+## Case study 3: One server, whole company
+
+**URL:** `/work/one-server`
+**One-liner:** At APEX, every product and every internal tool ran on a single $25-a-month server. That included the company's email, files, chat and video meetings, which replaced its Microsoft 365 subscriptions.
+
+### What ran there
+- The company's SaaS products and their databases, in Docker.
+- Nextcloud for files, with Talk for chat and video meetings.
+- mailcow for company email.
+- [NEED: reverse proxy, backups, monitoring; how many people used it; monthly cost saved]
+
+### Why it's here
+It's the opposite design from Vendogram's replicated cluster: one box, simple, cheap, and enough for a small company. Knowing when each is right is the point.
+
+## Case study 4: Westminster
 
 **URL:** `/work/westminster`
 **One-liner:** A Jordanian training company's WordPress site, rebuilt as a bilingual store with real payments in about a week.
