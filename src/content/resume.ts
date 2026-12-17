@@ -37,7 +37,7 @@ export const resume = {
       highlights: [
         "MyQuery.AI (natural-language analytics, about 200 active users): cut LLM token cost by about 80% by switching to pgvector table retrieval; full report runs from about 35 s to 8 s.",
         "Built connectors for 23 databases and data sources.",
-        "Shipped an air-gapped edition to a UAE government client: USB-delivered Docker bundle, local GPT-OSS 120B, offline hardware-bound licensing.",
+        "Shipped an air-gapped edition to a government client: USB-delivered Docker bundle, local GPT-OSS 120B, offline hardware-bound licensing.",
         "Ran the company's products and self-hosted email, files and meetings on one Docker server; built Tax Authority e-invoicing with BullMQ queues.",
       ],
     },
