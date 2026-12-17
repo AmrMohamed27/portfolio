@@ -1,0 +1,165 @@
+# Portfolio v2: content draft
+
+Source of truth: `ai-job-search/.claude/skills/job-application-assistant/01-candidate-profile.md`.
+Rules: every number reads "about X" or matches the profile exactly; nothing confidential about Vendogram before the 20 Dec 2026 launch; `[NEED: ...]` marks facts only Amr can supply.
+
+Diagnosis (copywriting skill): A, the current copy is generic ("high-throughput distributed systems", "Core Systems Engineer") and overclaims. Rebuilt from the profile.
+
+Writer persona: Amr explaining his work to a senior engineer over coffee. Plain words, concrete nouns, numbers with their baseline, no adjectives doing the work.
+
+---
+
+## Meta
+- **Title:** Amr Mohamed, full-stack engineer
+- **Description:** Full-stack engineer in Alexandria, Egypt. I build products in TypeScript and Python and run the servers they live on: LLM analytics, air-gapped AI, bilingual commerce.
+
+---
+
+## Homepage
+
+### Eyebrow
+Full-stack engineer · Alexandria, Egypt · remote
+
+### Headline
+**I build products and run the servers they live on.**
+
+Alternatives:
+- A: "I build the product, then I keep it running." Warmer, slightly less specific.
+- B: "Full-stack engineer for products that have to stay up." Clearer category, weaker voice.
+
+Rationale: the one thing that separates Amr from most full-stack candidates at his level is that he owns the infrastructure too (k3s, HA Postgres, air-gapped deploys). The headline says that in eight plain words, and the status footer proves it on the same screen.
+
+### Subhead
+TypeScript and Python across the stack. Lately: an LLM analytics product that went from 35-second to 8-second reports, an offline AI deployment for a government client, and a self-hosted platform for an AI startup in Montreal.
+
+### CTAs
+- Primary: **Read the case studies** → `#work`
+- Secondary: **Get my CV** → `/cv.pdf` (also `/cv.json`, and `curl <site>/cv` prints it in the terminal)
+- Tertiary text link: amrmohamed2766@gmail.com (click to copy)
+
+### Status line (footer, live)
+`deployed {relative time} from {short sha} · served from {region} · {uptime 30d} uptime` (each part links to its proof: the commit, the build log, the uptime monitor)
+
+### Recruiter mode (toggle, top right: "30-second version")
+**Amr Mohamed**, full-stack engineer, Alexandria (remote, UTC+2).
+- About 2.5 years shipping production systems; currently technical lead at Vendogram (Montreal, remote).
+- TypeScript, React/Next.js, Node/NestJS, Python/FastAPI, PostgreSQL, Kubernetes (k3s).
+- Cut LLM analytics report time from about 35s to 8s and token cost by about 80% (MyQuery.AI, about 200 active users).
+- Shipped an air-gapped AI deployment to a UAE government client.
+- Arabic (native), English (fluent). Open to senior full-stack, backend and AI product roles; remote or Alexandria; relocation with sponsorship.
+- [Download CV] [Email]
+
+---
+
+## Selected work (homepage cards)
+
+1. **MyQuery.AI.** Natural-language analytics. Reports from about 35s to 8s, token cost down about 80%.
+2. **Offline AI for a government client.** The same product, with its models, running with no internet connection.
+3. **Westminster.** A bilingual store with real payments, rebuilt from WordPress in about a week.
+4. *Coming after 20 Dec:* **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. (Card shows a short "write-up after launch" note until then.)
+
+---
+
+## Case study 1: MyQuery.AI
+
+**URL:** `/work/myquery`
+**One-liner:** Ask a database a question in plain English and get a report. I made it about 4x faster and about 5x cheaper to run.
+
+**Role:** Software engineer at APEX Experts, May 2025 to Sep 2026. [NEED: which parts were yours alone vs. shared with the team]
+
+### The problem
+MyQuery turns a question like "revenue by region last quarter" into SQL, runs it against the customer's own database, and builds a report. When I started on it, a report took about 35 seconds, and every prompt carried the customer's entire database schema. Slow for the user, expensive for us.
+
+### Constraints
+- Customers bring their own databases: PostgreSQL, ClickHouse, Snowflake, MongoDB, IBM Db2, Informix, Oracle and more than a dozen others.
+- About 200 active users, so changes had to ship without breaking existing reports.
+- [NEED: any latency or budget target you were given]
+
+### What I did
+- **Streamed the work.** Execution progress goes to the browser over server-sent events, so the user sees the query being planned, run and charted instead of a spinner. [NEED: did streaming change measured time, perceived time, or both?]
+- **Cached repeated work.** [NEED: what was cached (generated SQL, results, schema lookups) and how it was invalidated]
+- **Sent only the schema that matters.** Instead of the full schema dump, the system introspects the database and puts only the tables relevant to the question into the prompt. That is where most of the about 80% token saving came from.
+- **Built the connectors.** Schema introspection and query execution for 20+ database engines behind one interface.
+
+### Result
+- Report time from about 35s to about 8s (about 77% faster).
+- About 80% fewer tokens per query.
+- [NEED: how these were measured: median? on which reports? before/after dates]
+
+### Interactive
+- **Ask my work** panel: type a question about Amr's projects, see the generated SQL and the result. Starter questions are pre-computed; live questions go to a free-tier model with a read-only database.
+- **Token X-ray** (later): the same question with the full schema vs. the pruned schema, with token counts.
+
+---
+
+## Case study 2: Offline AI for a government client
+
+**URL:** `/work/air-gapped`
+**One-liner:** A UAE government client wanted MyQuery with no internet connection at all, including the AI. I built that edition.
+
+### The problem
+The client's network has no route to the internet. Every hosted model API, license server and update channel the cloud product relies on was unavailable.
+
+### What I did
+- Packaged the whole product into containers that install on the client's own servers.
+- Replaced hosted AI with local models: an LLM, BGE-M3 for embeddings, Whisper for speech-to-text.
+- Built offline license validation with RSA signatures, so the license can be checked without phoning home.
+- [NEED: how installs and updates are delivered (USB, offline registry?), hardware the client runs it on, anything you had to cut from the cloud version]
+
+### Result
+Deployed to the client. [NEED: anything you can say about it in use, within your NDA]
+
+### Note
+No client name, screenshots or architecture details beyond the above. [NEED: confirm this level of detail is okay to publish]
+
+---
+
+## Case study 3: Westminster
+
+**URL:** `/work/westminster`
+**One-liner:** A Jordanian training company's WordPress site, rebuilt as a bilingual store with real payments in about a week.
+
+**Role:** Full-stack engineer (part-time), Launchly Studio, Nov to Dec 2026.
+
+### The problem
+The client sells courses, books and exam-prep programmes across Jordan and the Gulf. The old WordPress site couldn't take orders properly, and shipping rules differ by country.
+
+### What I did
+- Next.js 16 on Cloudflare Workers, Supabase for data and auth, Resend for email.
+- **Money handled on the server only.** Prices come from the database and totals are recomputed server-side; every order stores a snapshot of what was bought and at what price. Prices are charged in Jordanian dinars, with a US-dollar display based on one admin-editable rate.
+- **Payments behind an interface.** A mock provider that mirrors the PayTabs wire format, results applied idempotently, so a retried webhook can't double-charge or double-ship.
+- **Shipping by zone.** Jordan: pickup or flat-rate delivery. Gulf: books charged online, shipping quoted by email. Elsewhere: the cart becomes a quote request.
+- **English and Arabic from day one**, with right-to-left layout through CSS logical properties.
+- Admin dashboard, order event log, Turnstile and rate limits on forms.
+
+### Result
+About 260 commits in roughly a week; delivered to the client. [NEED: live URL, if it's public and you're allowed to link it]
+
+---
+
+## Timeline (short)
+
+- **2026 to now: Technical lead, Studio, Vendogram AI Academy** (Montreal, remote). Built the self-hosted platform and own an AI course-generation product. Write-up after the 20 Dec launch.
+- **2026: Full-stack engineer (part-time), Launchly Studio.** Two WordPress-to-Next.js migrations, one of them a bilingual store.
+- **2025 to 2026: Software engineer, APEX Experts.** MyQuery.AI, its offline government edition, Egyptian Tax Authority e-invoicing, Stripe billing.
+- **2025: Full-stack engineer (contract), Y-Verify.** Field-audit app for about 500 operators.
+- **2024 to 2025: Freelance.** Crypto tracker, trilingual corporate site, Shopify store.
+- **2024: B.Sc. Electrical Engineering, Alexandria University.**
+
+Side projects (small row): **Helaha**, AI study app on Google Play and the App Store. **Trseah**, Saudi tender proposal platform built in about 14 days.
+
+---
+
+## Footer
+- Email (copy on click), LinkedIn, GitHub, CV (PDF / JSON / curl)
+- Language switch: English / العربية
+- Links: Build log · Architecture · Status line (above)
+
+---
+
+## Removed from the current site (and why)
+- "High-throughput distributed systems", "Core Systems Engineer", "three years": not supported by the profile.
+- Skills matrix with proficiency percentages: unverifiable.
+- Simulated pipeline runner with invented timings: staged numbers make the real ones look staged too.
+- Landing-page Lighthouse scores and the Shopify store as headline work: they dilute the systems work.
+- Case studies in modals: replaced by pages with their own URLs.
