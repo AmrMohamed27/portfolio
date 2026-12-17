@@ -187,12 +187,7 @@
       "rtl": "Logical properties throughout; Noto Kufi Arabic leads the stack; condensed wdth axis and uppercase tracking disabled under dir=rtl; diagrams and Latin codes pinned dir=ltr.",
       "focus": "2px solid #c4122f outline, 3px offset, on every interactive element."
     },
-    "undecided": [
-      {
-        "item": "Absolute maximum ratings content",
-        "status": "Pending Amr's confirmation of real limits; table style settled, rows not."
-      }
-    ]
+    "undecided": []
   },
   "components": [
     {
@@ -224,7 +219,7 @@
       "kind": "custom",
       "refersTo": "spec-table-head",
       "description": "Section head plus hairline table with mono values; stacks into rows below 640px.",
-      "html": "<section><h2 class=\"ds-h2\">Absolute maximum ratings</h2><table class=\"ds-table\"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Professional experience</td><td class=\"ds-num\">2.5 yr</td></tr><tr><td>SaaS products, development led</td><td class=\"ds-num\">2</td></tr></tbody></table></section>",
+      "html": "<section><h2 class=\"ds-h2\">Key specifications</h2><table class=\"ds-table\"><thead><tr><th>Parameter</th><th>Value</th></tr></thead><tbody><tr><td>Professional experience</td><td class=\"ds-num\">2.5 yr</td></tr><tr><td>SaaS products, development led</td><td class=\"ds-num\">2</td></tr></tbody></table></section>",
       "css": ":host{--paper:#fcfcfa;--ink:#121212;--ink-2:#33332f;--muted:#5e5d58;--hair:#d9d7d0;--red:#c4122f;--red-wash:rgb(196 18 47 / 0.07);font-family:Archivo,'Noto Kufi Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);} .ds-h2{font-variation-settings:'wdth' 80;font-weight:700;font-size:0.8125rem;letter-spacing:0.07em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:0.3rem;margin:0 0 0.75rem;} .ds-table{width:100%;border-collapse:collapse;font-size:0.9375rem;} .ds-table th{text-align:start;font-weight:600;font-size:0.75rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted);font-variation-settings:'wdth' 80;border-bottom:1px solid var(--ink);padding:0.35rem 0.5rem 0.35rem 0;} .ds-table td{border-bottom:1px solid var(--hair);padding:0.45rem 0.5rem 0.45rem 0;vertical-align:top;} .ds-table tr:hover td:first-child{color:var(--ink);} .ds-num{font-family:'Red Hat Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;}"
     },
     {
@@ -262,7 +257,7 @@
   ],
   "narrative": {
     "northStar": "The Component Datasheet",
-    "overview": "The site is printed as an engineering datasheet for a part called AM-27. A reviewer reads the part number, the one-line description and the revision, scans Features and the Absolute maximum ratings, follows a pin or a row of the Applications table, and leaves with a spec they can trust. Every surface borrows the datasheet's furniture: a header band closed by a heavy rule, section heads with a full-width rule under them, hairline spec tables, a pin configuration diagram, \"typical application\" block schematics, and a footer that reports the build actually serving the page.\n\nThe world is light paper and black ink, with one signal red that means \"this is the thing\": the mark, the thing under your pointer or focus, the one node in a schematic that the case study is about. Titles, table heads and navigation speak in a condensed grotesque; prose keeps a regular width so it stays readable; a monospace appears only where a datasheet would print a value. Corners are square, surfaces are flat, and structure comes from rules, not boxes with shadows.\n\nThe site rejects the dark terminal, cyan-on-black, fake-telemetry developer portfolio, the hero-plus-card-grid template, skill-percentage bars and modals.",
+    "overview": "The site is printed as an engineering datasheet for a part called AM-27. A reviewer reads the part number, the one-line description and the revision, scans Features and the Key specifications, follows a pin or a row of the Applications table, and leaves with a spec they can trust. Every surface borrows the datasheet's furniture: a header band closed by a heavy rule, section heads with a full-width rule under them, hairline spec tables, a pin configuration diagram, \"typical application\" block schematics, and a footer that reports the build actually serving the page.\n\nThe world is light paper and black ink, with one signal red that means \"this is the thing\": the mark, the thing under your pointer or focus, the one node in a schematic that the case study is about. Titles, table heads and navigation speak in a condensed grotesque; prose keeps a regular width so it stays readable; a monospace appears only where a datasheet would print a value. Corners are square, surfaces are flat, and structure comes from rules, not boxes with shadows.\n\nThe site rejects the dark terminal, cyan-on-black, fake-telemetry developer portfolio, the hero-plus-card-grid template, skill-percentage bars and modals.",
     "keyCharacteristics": [
       "Light paper, black ink, one reserved signal red.",
       "Rules carry the structure: 3px under the header and over the footer, 1.5px under section heads, 1px hairlines between rows.",

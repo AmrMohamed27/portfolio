@@ -111,7 +111,7 @@ components:
 ## Overview
 **Creative North Star: "The Component Datasheet"**
 
-The site is printed as an engineering datasheet for a part called AM-27. A reviewer reads the part number, the one-line description and the revision, scans Features and the Absolute maximum ratings, follows a pin or a row of the Applications table, and leaves with a spec they can trust. Every surface borrows the datasheet's furniture: a header band closed by a heavy rule, section heads with a full-width rule under them, hairline spec tables, a pin configuration diagram, "typical application" block schematics, and a footer that reports the build actually serving the page.
+The site is printed as an engineering datasheet for a part called AM-27. A reviewer reads the part number, the one-line description and the revision, scans Features and the Key specifications, follows a pin or a row of the Applications table, and leaves with a spec they can trust. Every surface borrows the datasheet's furniture: a header band closed by a heavy rule, section heads with a full-width rule under them, hairline spec tables, a pin configuration diagram, "typical application" block schematics, and a footer that reports the build actually serving the page.
 
 The world is light paper and black ink, with one signal red that means "this is the thing": the mark, the thing under your pointer or focus, the one node in a schematic that the case study is about. Titles, table heads and navigation speak in a condensed grotesque; prose keeps a regular width so it stays readable; a monospace appears only where a datasheet would print a value. Corners are square, surfaces are flat, and structure comes from rules, not boxes with shadows.
 
@@ -229,4 +229,3 @@ A mono line (0.75rem, Secondary Ink) fed by `/api/status`: relative deploy time,
 - **Don't** add a second motion moment; hover color changes are the only other movement.
 - **Don't** print an invented number in a ratings or spec table; illustrative values are labelled.
 
-<!-- UNDECIDED: The "Absolute maximum ratings" content (src/content/en.ts, ar.ts) is a placeholder pending Amr's confirmation of real limits. The table component and its style are settled; its rows are not. -->

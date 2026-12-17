@@ -23,7 +23,7 @@ const en: Dictionary = {
       "LLM products that hold up: retrieval, cost control, offline model serving",
       "English and Arabic interfaces built right-to-left from day one",
     ],
-    ratingsTitle: "Absolute maximum ratings",
+    ratingsTitle: "Key specifications",
     ratingsColumns: ["Parameter", "Value"],
     ratings: [
       { parameter: "Professional experience", value: "2.5 yr" },
