@@ -56,7 +56,7 @@ TypeScript and Python across the stack. I've run a whole company's products, ema
 1. **MyQuery.AI.** Natural-language analytics I owned end to end. Token cost down about 80%.
 2. **Offline AI for a government client.** The same product, with its models, running with no internet connection.
 3. **One server, whole company.** Until early 2026, every APEX product plus self-hosted email, files, chat and meetings on a $25/month VPS, replacing Microsoft 365.
-4. **Westminster.** A bilingual site with online orders and payments, rebuilt from WordPress in about two weeks.
+4. **Westminster.** A bilingual site that takes orders, rebuilt from WordPress in about a week with a team of AI agents I directed.
 5. *Coming after 20 Dec:* **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. (Card shows a short "write-up after launch" note until then.)
 
 ---
@@ -79,7 +79,7 @@ MyQuery turns a question like "revenue by region last quarter" into SQL, runs it
 ### What I did
 - **Streamed the model's output** (Vercel AI SDK) so users saw the answer forming instead of a spinner. It changed how fast it felt, not the total time, and we later simplified back to one non-streaming route once responses got fast enough.
 - **Kept the schema and the history.** Each customer's schema is introspected once and stored; prompts are cached in Redis; every generated query is stored (encrypted) with its run time and row count, and every model call logs its latency and tokens, which is how the savings were measured.
-- **Sent only the tables that matter.** Every table's schema is embedded (BGE-M3, stored in pgvector). For each question, the system retrieves the 3 to 30 most relevant tables and puts only those in the prompt. That is where the about 80% token saving came from.
+- **Sent only the tables that matter.** Prompts used to carry the entire schema, split into 12,000-token chunks, and the model fetched more tables through tool calls. A teammate had started embedding table schemas into pgvector; I made that retrieval the way tables are chosen, removed the tool calls, trimmed what each table sends, and tuned it for Arabic and other non-Latin questions. Each question now gets only its 3 to 30 most relevant tables. That is where the about 80% token saving came from.
 - **Built the connectors.** Schema introspection and query execution for 23 databases and data sources behind one interface, from PostgreSQL and Oracle to BigQuery, Salesforce and Google Sheets. Credentials are encrypted with AES-256-GCM.
 
 ### Result
@@ -103,7 +103,7 @@ The client's network has no route to the internet. Every hosted model API, licen
 ### What I did
 - Packaged the product and two helper services into Docker images saved to one bundle, with install, update and uninstall scripts for Linux, macOS and Windows Server.
 - Replaced hosted AI with local models: GPT-OSS 120B as the LLM, BGE-M3 for embeddings, Whisper for speech-to-text.
-- Built offline licensing: an RSA-2048-signed license bound to the machine's hardware fingerprint (3 of 5 identifiers must match), issued by an offline CLI, so it can be checked without phoning home.
+- Built offline licensing: an RSA-signed license bound to the machine's hardware fingerprint (3 of 5 identifiers must match), issued by an offline CLI, so it can be checked without phoning home.
 - Delivered by USB. Every feature of the cloud product made it into the offline edition.
 
 ### Result
@@ -141,7 +141,7 @@ The client sells courses, books and exam-prep programmes across Jordan and the G
 ### What I did
 - Next.js 16 on Cloudflare Workers, Supabase for data and auth, Resend for email.
 - **Money handled on the server only.** Prices come from the database and totals are recomputed server-side; every order stores a snapshot of what was bought and at what price. Prices are charged in Jordanian dinars, with a US-dollar display based on one admin-editable rate.
-- **Payments behind an interface.** A mock provider that mirrors the PayTabs wire format, results applied idempotently, so a retried webhook can't double-charge or double-ship.
+- **Payments behind an interface.** The gateway account was blocked, so I built against a mock that mirrors PayTabs' wire format. Payment results go through one Postgres function that locks the order row and is safe to run twice, so a retried webhook can't double-charge or double-ship. Until the gateway is live, production uses a manual payment flow.
 - **Shipping by zone.** Jordan: pickup or flat-rate delivery. Gulf: books charged online, shipping quoted by email. Elsewhere: the cart becomes a quote request.
 - **English and Arabic from day one**, with right-to-left layout through CSS logical properties.
 - Admin dashboard, order event log, Turnstile and rate limits on forms.
