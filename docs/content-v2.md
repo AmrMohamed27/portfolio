@@ -45,7 +45,7 @@ TypeScript and Python across the stack. I've run a whole company's products, ema
 - About 2.5 years shipping production systems; currently technical lead at Vendogram (Montreal, remote).
 - TypeScript, React/Next.js, Node/NestJS, Python/FastAPI, PostgreSQL, Kubernetes (k3s).
 - Owned MyQuery.AI (natural-language analytics, about 200 active users); cut its LLM token cost by about 80%.
-- Shipped an air-gapped AI deployment to a UAE government client; ran a company's products and internal systems on a single Docker VPS.
+- Shipped an air-gapped AI deployment to a government client; ran a company's products and internal systems on a single Docker VPS.
 - Arabic (native), English (fluent). Open to senior full-stack, backend and AI product roles; remote or Alexandria; relocation with sponsorship.
 - [Download CV] [Email]
 
@@ -95,7 +95,7 @@ MyQuery turns a question like "revenue by region last quarter" into SQL, runs it
 ## Case study 2: Offline AI for a government client
 
 **URL:** `/work/air-gapped`
-**One-liner:** A UAE government client wanted MyQuery with no internet connection at all, including the AI. I built that edition.
+**One-liner:** A government client wanted MyQuery with no internet connection at all, including the AI. I built that edition.
 
 ### The problem
 The client's network has no route to the internet. Every hosted model API, license server and update channel the cloud product relies on was unavailable.

@@ -40,7 +40,7 @@
 - **Role:** Core Full-Stack Architect
 - **Product:** Natural-language to multi-dialect SQL enterprise analytics platform
 - **Stack:** Next.js, TypeScript, NestJS, Payload CMS, PostgreSQL, Redis, ClickHouse, Snowflake, Docker, GCP
-- **Scale:** 200+ active enterprise users, deployed air-gapped to UAE government entity.
+- **Scale:** 200+ active enterprise users, deployed air-gapped to a government client.
 
 #### The Problem & Bottleneck
 Enterprise users running queries against high-volume databases experienced severe report generation latency (35–45 seconds per report). Redundant natural-language queries caused massive LLM token waste by re-submitting complete database schemas repeatedly, driving up cloud inference costs and exhausting connection pools.
@@ -49,7 +49,7 @@ Enterprise users running queries against high-volume databases experienced sever
 1. **Two-Tier Semantic Caching Layer:** Architected a hybrid Redis cache. Exact query hashes resolve in `<10ms`, while semantic vector embeddings evaluate query similarity before invoking the LLM or database cluster.
 2. **Dynamic Schema Introspection & Context Chunking:** Engineered an intelligent DDL parser that inspects and injects only relevant table relations into the LLM prompt rather than whole-database schemas, cutting token payload size by 80%.
 3. **Decoupled Asynchronous Workers:** Shifted execution to BullMQ queue workers with real-time SSE (Server-Sent Events) streaming progress indicators directly to the Next.js frontend.
-4. **Air-Gapped Government Edition:** Packaged the entire platform for on-premise UAE government deployment with local LLMs, BGE-M3 embeddings, Whisper STT, and an offline cryptographic asymmetric license validator.
+4. **Air-Gapped Government Edition:** Packaged the entire platform for on-premise government deployment with local LLMs, BGE-M3 embeddings, Whisper STT, and an offline cryptographic asymmetric license validator.
 
 #### System Architecture Schematic
 ```
@@ -169,7 +169,7 @@ export const technicalCapabilities = [
 ### Software Engineer – Core Systems @ APEX Experts AI Solutions
 *May 2025 – Present | Full-Time | Core Technical Anchor*
 - Guiding 9 engineers across flagship enterprise products (MyQuery.AI, Asklyze, APEX eInvoicing).
-- Architected air-gapped on-premise AI platform deployed to a UAE government client with offline cryptographic validation.
+- Architected air-gapped on-premise AI platform deployed to a government client with offline cryptographic validation.
 - Engineered two-tier semantic caching layer cutting query latency by 77% (35s -> 8s) and LLM costs by 80%.
 - Integrated universal database introspector spanning 20+ SQL and NoSQL engines.
 

@@ -23,7 +23,7 @@ To guarantee maximum conversion, the user experience must answer four critical q
 │ 05s - 15s │ [QUANTIFIED PROOF OF VALUE]                                     │
 │           │ 77% query latency drop (35s -> 8s)                              │
 │           │ 80% LLM token cost reduction                                    │
-│           │ Air-gapped on-premise AI deployed to UAE government client      │
+│           │ Air-gapped on-premise AI deployed to a government client        │
 │           │ 9 engineers guided/mentored                                     │
 ├───────────┼─────────────────────────────────────────────────────────────────┤
 │ 15s - 30s │ [ARCHITECTURAL DEPTH & ARTIFACTS]                               │
@@ -59,7 +59,7 @@ The portfolio is structured as a **Single-Page Progressive Disclosure Hub** with
 │      20+ DB Connectors, 14-Day Delivery, 9 Engineers Mentored         │
 ├───────────────────────────────────────────────────────────────────────┤
 │ 4. Flagship Architectural Case Studies (System Deep-Dives)            │
-│    - 1. MyQuery.AI (Cloud & UAE Government Air-Gapped Edition)        │
+│    - 1. MyQuery.AI (Cloud & Government Air-Gapped Edition)            │
 │    - 2. Trseah AI Proposal Studio (14-day zero-to-one, Etimad API)    │
 │    - 3. APEX eInvoicing Integration Engine (HSM PKCS#11 / ETA API)    │
 │    - 4. Y-Verify Field Audit & Compliance (500+ operators, Geo-verify)│

@@ -13,7 +13,7 @@ Engineering managers, tech leads and recruiters at funded scale-ups and remote-f
 Personal portfolio of Amr Mohamed, a full-stack engineer (TypeScript, Python, ~2.5 years) in Alexandria, Egypt. Success: a reviewer leaves believing he builds products end to end and runs the infrastructure under them, and takes one action (CV, email, case study).
 
 ## Positioning
-"I build products and run the servers they live on." Few engineers at his level own infrastructure: a replicated self-hosted k3s platform (Vendogram), an air-gapped AI deployment for a UAE government client, an entire company's products and email/chat/meetings on one $25 Docker VPS. The site itself demonstrates this: its footer shows its real deploy commit, serving region and uptime.
+"I build products and run the servers they live on." Few engineers at his level own infrastructure: a replicated self-hosted k3s platform (Vendogram), an air-gapped AI deployment for a government client, an entire company's products and email/chat/meetings on one $25 Docker VPS. The site itself demonstrates this: its footer shows its real deploy commit, serving region and uptime.
 
 ## Operating Context
 Viewed on desktop during CV screening and on phones from LinkedIn. Often forwarded internally, so every case study needs its own URL. Some reviewers want only a 30-second summary (recruiter mode). Arabic-speaking Gulf/Egypt employers are part of the audience (EN/AR switch with full RTL).
