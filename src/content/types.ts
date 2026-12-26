@@ -51,7 +51,7 @@ export type Dictionary = {
     pins: Pin[];
     applicationsTitle: string;
     applicationsColumns: [string, string, string];
-    vendogramRow: { name: string; spec: string; status: string };
+    vendogramRow: { name: string; spec: string; status: string; href: string };
     historyTitle: string;
     history: TimelineEntry[];
     sideProjectsTitle: string;

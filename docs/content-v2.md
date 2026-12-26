@@ -1,7 +1,7 @@
 # Portfolio v2: content draft
 
 Source of truth: `ai-job-search/.claude/skills/job-application-assistant/01-candidate-profile.md`.
-Rules: every number reads "about X" or matches the profile exactly; nothing confidential about Vendogram before the 20 Dec 2026 launch; `[NEED: ...]` marks facts only Amr can supply.
+Rules: every number reads "about X" or matches the profile exactly; Vendogram Studio launched in December 2026, no customer numbers yet; `[NEED: ...]` marks facts only Amr can supply.
 
 Diagnosis (copywriting skill): A, the current copy is generic ("high-throughput distributed systems", "Core Systems Engineer") and overclaims. Rebuilt from the profile.
 
@@ -42,7 +42,7 @@ TypeScript and Python across the stack. I've run a whole company's products, ema
 
 ### Recruiter mode (toggle, top right: "30-second version")
 **Amr Mohamed**, full-stack engineer, Alexandria (remote, UTC+2).
-- About 2.5 years shipping production systems; currently technical lead at Vendogram (Montreal, remote).
+- About 3 years shipping production systems; currently technical lead at Vendogram (Montreal, remote).
 - TypeScript, React/Next.js, Node/NestJS, Python/FastAPI, PostgreSQL, Kubernetes (k3s).
 - Owned MyQuery.AI (natural-language analytics, about 200 active users); cut its LLM token cost by about 80%.
 - Shipped an air-gapped AI deployment to a government client; ran a company's products and internal systems on a single Docker VPS.
@@ -57,7 +57,7 @@ TypeScript and Python across the stack. I've run a whole company's products, ema
 2. **Offline AI for a government client.** The same product, with its models, running with no internet connection.
 3. **One server, whole company.** Until early 2026, every APEX product plus self-hosted email, files, chat and meetings on a $25/month VPS, replacing Microsoft 365.
 4. **Westminster.** A bilingual site that takes orders, rebuilt from WordPress in about a week with a team of AI agents I directed.
-5. *Coming after 20 Dec:* **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. (Card shows a short "write-up after launch" note until then.)
+5. **Vendogram Studio platform.** Self-hosted, replicated, failover tested by unplugging machines. Live since December 2026.
 
 ---
 
@@ -153,7 +153,7 @@ Live at westminsterltd.com, about two weeks from first commit.
 
 ## Timeline (short)
 
-- **2026 to now: Technical lead, Studio, Vendogram AI Academy** (Montreal, remote). Built the self-hosted platform and own an AI course-generation product. Write-up after the 20 Dec launch.
+- **2026 to now: Technical lead, Studio, Vendogram AI Academy** (Montreal, remote). Built the self-hosted platform and own Studio, which turns company documents into training videos. Launched December 2026.
 - **2026: Full-stack engineer (part-time), Launchly Studio.** Two WordPress-to-Next.js migrations: westminsterltd.com and rooted-bysarah.com.
 - **2025 to 2026: Software engineer, APEX Experts.** MyQuery.AI, its offline government edition, the company's servers, Egyptian Tax Authority e-invoicing, Stripe billing.
 - **2025: Full-stack engineer (contract), Y-Verify.** Field-audit app for about 500 operators.

@@ -15,7 +15,7 @@ const ar: Dictionary = {
   },
   home: {
     headline: "أبني المنتجات وأدير الخوادم التي تعمل عليها.",
-    lede: "‏TypeScript وPython عبر كل طبقات المنتج، وحوالي سنتين ونصف في بيئات الإنتاج. شغّلت منتجات شركة كاملة وبريدها واجتماعاتها على خادم واحد بـ 25 دولارًا، وسلّمت منتج ذكاء اصطناعي لشبكة حكومية بلا إنترنت، وبنيت منصة مستضافة ذاتيًا ومكررة لشركة ذكاء اصطناعي ناشئة في مونتريال.",
+    lede: "‏TypeScript وPython عبر كل طبقات المنتج، وحوالي 3 سنوات في بيئات الإنتاج. شغّلت منتجات شركة كاملة وبريدها واجتماعاتها على خادم واحد بـ 25 دولارًا، وسلّمت منتج ذكاء اصطناعي لشبكة حكومية بلا إنترنت، وبنيت منصة مستضافة ذاتيًا ومكررة لشركة ذكاء اصطناعي ناشئة في مونتريال.",
     featuresTitle: "المزايا",
     features: [
       "‏Next.js وReact وNestJS وFastAPI وPostgreSQL، من تصميم قاعدة البيانات حتى الواجهة",
@@ -26,7 +26,7 @@ const ar: Dictionary = {
     ratingsTitle: "المواصفات الأساسية",
     ratingsColumns: ["المعامل", "القيمة"],
     ratings: [
-      { parameter: "الخبرة المهنية", value: "2.5 سنة" },
+      { parameter: "الخبرة المهنية", value: "حوالي 3 سنوات" },
       { parameter: "منتجات SaaS قدت تطويرها", value: "2" },
       { parameter: "مكان العمل", value: "الإسكندرية أو عن بُعد" },
       { parameter: "المناطق الزمنية (أعمل حاليًا بتوقيت مونتريال)", value: "أي منطقة" },
@@ -45,18 +45,19 @@ const ar: Dictionary = {
       { n: 9, label: "OFFLINE AI", href: "/ar/work/offline-ai", side: "right" },
       { n: 8, label: "ONE SERVER", href: "/ar/work/one-server", side: "right" },
       { n: 7, label: "WESTMINSTER", href: "/ar/work/westminster", side: "right" },
-      { n: 6, label: "VENDOGRAM", href: "#applications", side: "right", note: "بعد 20 ديسمبر" },
+      { n: 6, label: "VENDOGRAM", href: "#applications", side: "right" },
     ],
     applicationsTitle: "التطبيقات",
     applicationsColumns: ["التطبيق", "أهم نتيجة", "ملاحظة"],
     vendogramRow: {
       name: "منصة Vendogram Studio",
       spec: "عنقود مستضاف ذاتيًا ومكرر؛ اختُبر التعافي بفصل الأجهزة فعليًا",
-      status: "التفاصيل بعد الإطلاق في 20 ديسمبر",
+      status: "متاح منذ ديسمبر 2026",
+      href: "https://www.vendogram.ai/products/studio",
     },
     historyTitle: "سجل الإصدارات",
     history: [
-      { period: "2026 حتى الآن", title: "قائد تقني، Studio · Vendogram AI Academy", detail: "مونتريال، عن بُعد. بنيت المنصة المستضافة ذاتيًا وأتولى منتجًا لتوليد الدورات التدريبية بالذكاء الاصطناعي." },
+      { period: "2026 حتى الآن", title: "قائد تقني، Studio · Vendogram AI Academy", detail: "مونتريال، عن بُعد. بنيت المنصة المستضافة ذاتيًا وأتولى Studio، الذي يحوّل مستندات الشركات إلى فيديوهات تدريبية. أُطلق في ديسمبر 2026." },
       { period: "2026", title: "مهندس برمجيات متكامل بدوام جزئي · Launchly Studio", detail: "نقل موقعين من WordPress إلى Next.js: westminsterltd.com وrooted-bysarah.com." },
       { period: "2025 إلى 2026", title: "مهندس برمجيات · APEX Experts", detail: "‏MyQuery.AI ونسخته الحكومية دون إنترنت، وخوادم الشركة، والفاتورة الإلكترونية لمصلحة الضرائب." },
       { period: "2025", title: "مهندس برمجيات متكامل بعقد · Y-Verify", detail: "تطبيق ويب للتدقيق الميداني لحوالي 500 مستخدم." },
@@ -65,6 +66,7 @@ const ar: Dictionary = {
     ],
     sideProjectsTitle: "أعمال أخرى",
     sideProjects: [
+      { name: "الأنتريه", text: "التطبيق الذي يدير خادم بيتنا: تقويم ومهام وأخبار وتحكم في التلفزيون ومحادثة مع نموذج ذكاء اصطناعي محلي، بالعربية والإنجليزية. فيه خدمة إشعارات خاصة به وحوالي 1,100 اختبار للخادم. بُني باستخدام Claude Code." },
       { name: "Rewaa", text: "منصة تعليمية ثنائية اللغة لطلاب مصر. بنيت تطبيق الويب بالكامل وشاركت في بناء الواجهة البرمجية.", href: "https://rewaaedu.com" },
       { name: "Trseah", text: "نموذج أولي لكتابة عروض المناقصات بالذكاء الاصطناعي للسوق السعودي، مطوران وحوالي 16 يومًا. بنيت الخادم والواجهة من اليمين لليسار." },
       { name: "Rooted", text: "موقع ثنائي اللغة لأخصائية نفسية، نُقل من WordPress مع حجز المواعيد عبر Cal.com.", href: "https://rooted-bysarah.com" },
@@ -74,7 +76,7 @@ const ar: Dictionary = {
     title: "النسخة المختصرة",
     intro: "عمرو محمد، مهندس برمجيات متكامل، الإسكندرية، مصر. عن بُعد، وبأي منطقة زمنية.",
     bullets: [
-      "حوالي سنتين ونصف في بناء أنظمة إنتاجية؛ حاليًا قائد تقني في Vendogram، شركة ذكاء اصطناعي ناشئة في مونتريال.",
+      "حوالي 3 سنوات في بناء أنظمة إنتاجية؛ حاليًا قائد تقني في Vendogram، شركة ذكاء اصطناعي ناشئة في مونتريال.",
       "‏TypeScript وReact/Next.js وNode/NestJS وPython/FastAPI وPostgreSQL وKubernetes ‏(k3s).",
       "توليت MyQuery.AI (تحليلات بلغة طبيعية، حوالي 200 مستخدم نشط) وخفضت تكلفة النموذج اللغوي فيه بحوالي 80%.",
       "سلّمت نسخة معزولة عن الإنترنت لجهة حكومية؛ وشغّلت منتجات شركة وأنظمتها الداخلية على خادم Docker واحد.",

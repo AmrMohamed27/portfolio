@@ -9,7 +9,7 @@ export const resume = {
     email: contact.email,
     url: contact.site,
     summary:
-      "Full-stack engineer who builds and runs whole products in TypeScript and Python. Technical lead at Vendogram, a Montreal startup, where I built the self-hosted platform and own an AI course-generation product end to end. Previously owned MyQuery.AI and cut its LLM token cost by about 80%.",
+      "Full-stack engineer who builds and runs whole products in TypeScript and Python. Technical lead at Vendogram, a Montreal startup, where I built the self-hosted platform and own Studio, an AI training-video product launched in December 2026. Previously owned MyQuery.AI and cut its LLM token cost by about 80%.",
     location: { city: "Alexandria", countryCode: "EG" },
     profiles: [
       { network: "GitHub", username: "AmrMohamed27", url: contact.github },
@@ -25,7 +25,7 @@ export const resume = {
       highlights: [
         "Built the production platform on company-owned servers: replicated 3-node k3s cluster plus staging; HA PostgreSQL, Garage storage, restic backups, Argo CD, Loki/Grafana alerting. Failover drilled by unplugging machines.",
         "Own the slide video engine for AI-generated courses and the hybrid RAG system on a fully air-gapped local model stack.",
-        "Expanded to owning the whole product end to end for the 20 December 2026 launch.",
+        "Expanded to owning the whole product apart from the model work; launched in December 2026.",
       ],
     },
     {
@@ -63,6 +63,13 @@ export const resume = {
       startDate: "2024-08",
       endDate: "2025-04",
       highlights: ["Crypto tracker (Next.js, Redis), trilingual RTL corporate site, bilingual Shopify store."],
+    },
+  ],
+  projects: [
+    {
+      name: "Antreh",
+      description: "Self-hosted family app: React PWA with a Node.js, Hono and SQLite server, in Arabic and English, with its own Web Push service, a chat on a local AI model and about 1,100 server tests. Built with Claude Code. Private repository.",
+      startDate: "2026-11",
     },
   ],
   education: [{ institution: "Alexandria University", area: "Electrical Engineering (Electronics and Communications)", studyType: "B.Sc.", startDate: "2019", endDate: "2024" }],

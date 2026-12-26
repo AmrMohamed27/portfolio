@@ -15,7 +15,7 @@ const en: Dictionary = {
   },
   home: {
     headline: "I build products and run the servers they live on.",
-    lede: "TypeScript and Python across the stack, about 2.5 years in production. I've run a whole company's products, email and meetings on one $25 server, shipped an AI product into a government network with no internet, and built a replicated self-hosted platform for an AI startup in Montreal.",
+    lede: "TypeScript and Python across the stack, about 3 years in production. I've run a whole company's products, email and meetings on one $25 server, shipped an AI product into a government network with no internet, and built a replicated self-hosted platform for an AI startup in Montreal.",
     featuresTitle: "Features",
     features: [
       "Next.js, React, NestJS, FastAPI and PostgreSQL, from schema to UI",
@@ -26,7 +26,7 @@ const en: Dictionary = {
     ratingsTitle: "Key specifications",
     ratingsColumns: ["Parameter", "Value"],
     ratings: [
-      { parameter: "Professional experience", value: "2.5 yr" },
+      { parameter: "Professional experience", value: "about 3 yr" },
       { parameter: "SaaS products, development led", value: "2" },
       { parameter: "Location", value: "Alexandria or remote" },
       { parameter: "Time zones (now on a Montreal shift)", value: "any" },
@@ -45,18 +45,19 @@ const en: Dictionary = {
       { n: 9, label: "OFFLINE AI", href: "/work/offline-ai", side: "right" },
       { n: 8, label: "ONE SERVER", href: "/work/one-server", side: "right" },
       { n: 7, label: "WESTMINSTER", href: "/work/westminster", side: "right" },
-      { n: 6, label: "VENDOGRAM", href: "#applications", side: "right", note: "after 20 Dec" },
+      { n: 6, label: "VENDOGRAM", href: "#applications", side: "right" },
     ],
     applicationsTitle: "Applications",
     applicationsColumns: ["Application", "Key result", "Note"],
     vendogramRow: {
       name: "Vendogram Studio platform",
       spec: "Replicated self-hosted cluster; failover tested by unplugging machines",
-      status: "Write-up after the 20 Dec launch",
+      status: "Live since December 2026",
+      href: "https://www.vendogram.ai/products/studio",
     },
     historyTitle: "Revision history",
     history: [
-      { period: "2026 to now", title: "Technical lead, Studio · Vendogram AI Academy", detail: "Montreal, remote. Built the self-hosted platform and own an AI course-generation product." },
+      { period: "2026 to now", title: "Technical lead, Studio · Vendogram AI Academy", detail: "Montreal, remote. Built the self-hosted platform and own Studio, which turns company documents into training videos. Launched December 2026." },
       { period: "2026", title: "Full-stack engineer, part-time · Launchly Studio", detail: "Two WordPress-to-Next.js migrations: westminsterltd.com and rooted-bysarah.com." },
       { period: "2025 to 2026", title: "Software engineer · APEX Experts", detail: "MyQuery.AI, its offline government edition, the company's servers, Tax Authority e-invoicing." },
       { period: "2025", title: "Full-stack engineer, contract · Y-Verify", detail: "Field-audit web app for about 500 operators." },
@@ -65,6 +66,7 @@ const en: Dictionary = {
     ],
     sideProjectsTitle: "Also built",
     sideProjects: [
+      { name: "Antreh", text: "The app that runs my family's home server: calendar, tasks, news, TV control and a chat on a local AI model, in Arabic and English. Has its own web push service and about 1,100 server tests. Built with Claude Code." },
       { name: "Rewaa", text: "Bilingual learning platform for students in Egypt. I built the whole web app and co-owned the API.", href: "https://rewaaedu.com" },
       { name: "Trseah", text: "AI tender-proposal prototype for Saudi bidders, two developers, about 16 days. I built the backend and the right-to-left frontend." },
       { name: "Rooted", text: "Bilingual site for a clinical psychologist, migrated from WordPress with Cal.com booking.", href: "https://rooted-bysarah.com" },
@@ -74,7 +76,7 @@ const en: Dictionary = {
     title: "The 30-second version",
     intro: "Amr Mohamed, full-stack engineer, Alexandria, Egypt. Remote, any time zone.",
     bullets: [
-      "About 2.5 years shipping production systems; now technical lead at Vendogram, a Montreal AI startup.",
+      "About 3 years shipping production systems; now technical lead at Vendogram, a Montreal AI startup.",
       "TypeScript, React/Next.js, Node/NestJS, Python/FastAPI, PostgreSQL, Kubernetes (k3s).",
       "Owned MyQuery.AI (natural-language analytics, about 200 active users) and cut its LLM token cost by about 80%.",
       "Shipped an air-gapped AI edition to a government client; ran a company's products and internal systems on one Docker server.",
