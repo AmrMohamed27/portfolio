@@ -150,6 +150,36 @@ function Westminster() {
   );
 }
 
+function Antreh() {
+  return (
+    <svg viewBox="0 0 720 280" className="w-full">
+      <Defs />
+      <Box x={10} y={40} w={110} title="Phone" sub="installable app" />
+      <rect x={160} y={10} width={550} height={180} fill="none" stroke="var(--ink)" strokeWidth="1.5" />
+      <text x={172} y={27} fontSize="9.5" fill="var(--muted)" fontFamily="var(--font-mono)">home PC · one build for Ubuntu and Windows</text>
+      <Box x={176} y={40} w={130} title="Command check" sub="fixed phrases" />
+      <Box x={366} y={40} w={140} title="AI gate" sub="game open? 90 °C?" hot />
+      <Box x={556} y={40} w={140} title="Local model" sub="Ollama, 8 GB card" />
+      <Arrow d="M120 63 H174" />
+      <Arrow d="M306 63 H364" label="other" lx={335} ly={56} />
+      <Arrow d="M506 63 H554" label="open" lx={530} ly={56} />
+      <Box x={556} y={130} w={140} title="Confirm card" sub="after outside text" />
+      <Box x={366} y={130} w={140} title="Actions" sub="as the signed-in user" />
+      <Arrow d="M656 86 V128" />
+      <Arrow d="M590 86 V108 H470 V128" label="safe" lx={530} ly={103} />
+      <Arrow d="M554 153 H508" label="tap" lx={531} ly={146} />
+      <Arrow d="M241 86 V153 H364" label="match: no model" lx={302} ly={146} />
+      <Box x={176} y={224} w={130} title="Web Push" sub="each alert once" />
+      <Box x={366} y={224} w={140} title="SQLite" sub="one shared folder" />
+      <Box x={556} y={224} w={140} title="Samsung TV" sub="own Tizen apps" />
+      <Arrow d="M436 176 V222" />
+      <Arrow d="M400 176 V206 H241 V222" />
+      <Arrow d="M472 176 V206 H626 V222" />
+      <Arrow d="M174 247 H65 V88" label="alerts" lx={120} ly={240} />
+    </svg>
+  );
+}
+
 export function Schematic({ kind }: { kind: CaseStudy["diagram"] }) {
   switch (kind) {
     case "myquery":
@@ -160,5 +190,7 @@ export function Schematic({ kind }: { kind: CaseStudy["diagram"] }) {
       return <OneServer />;
     case "westminster":
       return <Westminster />;
+    case "antreh":
+      return <Antreh />;
   }
 }

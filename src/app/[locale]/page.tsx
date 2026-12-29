@@ -90,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </tr>
               ))}
               <tr>
-                <td className="num text-muted">AN-05</td>
+                <td className="num text-muted">AN-06</td>
                 <td>
                   <a href={h.vendogramRow.href} rel="noopener" className="cond text-[1.0625rem] font-semibold no-underline hover:text-signal">
                     {h.vendogramRow.name}
@@ -126,7 +126,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <section aria-labelledby="also" className="mt-14">
         <h2 id="also" className="ds-h2">{h.sideProjectsTitle}</h2>
-        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-3">
           {h.sideProjects.map((p) => (
             <li key={p.name}>
               {p.href ? (

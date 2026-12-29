@@ -18,7 +18,7 @@ export type CaseStudy = {
   period: string;
   keySpec: string; // shown in the applications table
   stack: string[];
-  diagram: "myquery" | "offline" | "one-server" | "westminster";
+  diagram: "myquery" | "offline" | "one-server" | "westminster" | "antreh";
   diagramCaption: string;
   sections: Section[];
   links?: { label: string; href: string }[];

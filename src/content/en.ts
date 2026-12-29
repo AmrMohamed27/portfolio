@@ -66,7 +66,6 @@ const en: Dictionary = {
     ],
     sideProjectsTitle: "Also built",
     sideProjects: [
-      { name: "Antreh", text: "The app that runs my family's home server: calendar, tasks, news, TV control and a chat on a local AI model, in Arabic and English. Has its own web push service and about 1,100 server tests. Built with Claude Code." },
       { name: "Rewaa", text: "Bilingual learning platform for students in Egypt. I built the whole web app and co-owned the API.", href: "https://rewaaedu.com" },
       { name: "Trseah", text: "AI tender-proposal prototype for Saudi bidders, two developers, about 16 days. I built the backend and the right-to-left frontend." },
       { name: "Rooted", text: "Bilingual site for a clinical psychologist, migrated from WordPress with Cal.com booking.", href: "https://rooted-bysarah.com" },
@@ -225,6 +224,45 @@ const en: Dictionary = {
         { kind: "table", heading: "Results", columns: ["Measure", "Value"], rows: [
           ["First commit to launch", "About a week, 55 merged pull requests"],
           ["Tests", "About 250 unit cases, plus an end-to-end run and screenshot diffs against the old site"],
+        ] },
+      ],
+    },
+    {
+      slug: "antreh",
+      note: "AN-05",
+      title: "Antreh",
+      oneLiner: "One app for my family's home, in Arabic and English: calendar, tasks, mail, news, the TV, and an AI assistant whose model runs at home. It all lives on the PC I also play games on.",
+      role: "Personal project. I decide what it does and how, and test it at home. Claude Code agents write most of the code.",
+      period: "December 2026 to now",
+      keySpec: "AI assistant, push notifications and TV control on one home PC, with no paid services",
+      stack: ["TypeScript", "Node 24", "Hono", "SQLite", "React 19 PWA", "Ollama", "Web Push", "Tizen", "Claude Code"],
+      diagram: "antreh",
+      diagramCaption: "Fixed commands skip the model. Everything else waits for the gate, and anything risky waits for a tap.",
+      sections: [
+        { kind: "prose", heading: "The problem", body: [
+          "I wanted one place that my family and I can open from a phone anywhere, or on the TV at home. The only machine for it was my own PC, which switches between Ubuntu and Windows and needs its graphics card back whenever I start a game.",
+        ] },
+        { kind: "list", heading: "Constraints", items: [
+          { text: "No paid services and no new hardware." },
+          { text: "The same build has to run on Ubuntu and on Windows." },
+          { text: "No use of the graphics card while a game is open." },
+          { text: "Private data, such as mail, may only go to a model running at home." },
+        ] },
+        { kind: "list", heading: "What I did", items: [
+          { title: "One build, two operating systems.", text: "The server is one bundled file with no native packages, on Node's built-in SQLite. Both systems use the same data folder, so there is nothing to sync. If that folder isn't safe to write to, the server refuses to start." },
+          { title: "An AI queue that knows when to stop.", text: "One gate controls every AI job. It closes when a game starts, and it stops a job if the card reaches 90 °C, then waits for it to cool. Simple commands such as \"turn off the TV\" never reach the model, so they work even while I'm playing." },
+          { title: "An assistant that strangers can't steer.", text: "Mail, news and calendar invitations are written by other people, so the app treats them as untrusted. Once an answer has read any of them, the assistant can't change anything until the person taps Confirm." },
+          { title: "Its own push notifications.", text: "Web Push written on Node's crypto module and tested against the standard's own example. Each person picks their alerts, each alert goes out once, and expired devices are removed." },
+          { title: "Backups that get tested.", text: "Once a month the app restores a copy of its latest backup, checks every database in it and compares the main one with the live app. A failed check raises an alert." },
+          { title: "Agents with a contract.", text: "The agents work from a written architecture document, one branch per feature, and every branch goes through a separate review before it is merged." },
+        ] },
+        { kind: "table", heading: "Results", columns: ["Measure", "Value"], rows: [
+          ["First version live", "12 December 2026, the day after the build began"],
+          ["Size", "About 64,000 lines of TypeScript, plus about 1,100 server tests"],
+          ["Paid services", "None"],
+        ] },
+        { kind: "prose", heading: "What's still open", body: [
+          "It runs on Ubuntu every day. The newest features still need a full check on Windows and on the real TV. The code is private because it describes my family's home, but I'm happy to walk through it on a call.",
         ] },
       ],
     },

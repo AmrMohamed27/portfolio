@@ -69,7 +69,7 @@ export const resume = {
     {
       name: "Antreh",
       description: "Self-hosted family app: React PWA with a Node.js, Hono and SQLite server, in Arabic and English, with its own Web Push service, a chat on a local AI model and about 1,100 server tests. Built with Claude Code. Private repository.",
-      startDate: "2026-11",
+      startDate: "2026-12",
     },
   ],
   education: [{ institution: "Alexandria University", area: "Electrical Engineering (Electronics and Communications)", studyType: "B.Sc.", startDate: "2019", endDate: "2024" }],
